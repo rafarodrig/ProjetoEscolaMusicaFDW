@@ -1,0 +1,100 @@
+﻿@model EscolaMusica.Models.Turma
+
+@{
+    ViewData["Title"] = "Editar Turma";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content">
+
+            <div class="row form-box ">
+                <div class="form-header">
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+
+                <div class="row">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Nome" class="form-label"></label>
+                                <input asp-for="Nome" class="form-control" />
+                                <span asp-validation-for="Nome" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="CursoId" class="form-label"></label>
+                                <select asp-for="CursoId" class="form-control" asp-items="ViewBag.CursoId"></select>
+                                <span asp-validation-for="CursoId" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="DataInicio" class="form-label"></label>
+                                <input asp-for="DataInicio" class="form-control" />
+                                <span asp-validation-for="DataInicio" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="DataFim" class="form-label"></label>
+                                <input asp-for="DataFim" class="form-control" />
+                                <span asp-validation-for="DataFim" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="DiaSemana" class="form-label"></label>
+                                <select asp-for="DiaSemana" class="form-control"
+                                        asp-items="Html.GetEnumSelectList<DiaSemana>()">
+                                </select>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="StatusTurma" class="form-label"></label>
+                                <select asp-for="StatusTurma" class="form-control"
+                                        asp-items="Html.GetEnumSelectList<StatusTurma>()">
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ProfessorId" class="form-label"></label>
+                                <select asp-for="ProfessorId" class="form-control" asp-items="ViewBag.ProfessorId"></select>
+                                <span asp-validation-for="ProfessorId" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="Turno" class="form-label"></label>
+                                <select asp-for="Turno" class="form-control"
+                                        asp-items="Html.GetEnumSelectList<Turno>()">
+                                </select>
+                                <span asp-validation-for="Turno" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+                                <label asp-for="SalaId" class="form-label"></label>
+                                <select asp-for="SalaId" class="form-control" asp-items="ViewBag.SalaId"></select>
+                                <span asp-validation-for="SalaId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                            <button type="submit" value="Salvar" class="btn btn-danger text-uppercase">Salvar</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,71 @@
+﻿@model EscolaMusica.Models.Professor
+
+@{
+    ViewData["Title"] = "Detalhes do Professor";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5 w-100">
+        <div class="container hero-content">
+
+            <div class="form-box shadow-lg ">
+                <div class="form-header mb-4">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
+                </div>
+                <dl class="row">
+                    <!-- Nome -->
+                    <dt class="col-sm-3 fw-bold">Nome</dt>
+                    <dd class="col-sm-9">@Model.Usuario?.NomeCompleto</dd>
+
+                    <!-- Email -->
+                    <dt class="col-sm-3 fw-bold">Email</dt>
+                    <dd class="col-sm-9">@Model.Usuario?.Email</dd>
+
+                    <!-- CPF -->
+                    <dt class="col-sm-3 fw-bold">CPF</dt>
+                    <dd class="col-sm-9">@Model.Usuario?.CPF</dd>
+
+                    <!-- Telefone -->
+                    <dt class="col-sm-3 fw-bold">Telefone</dt>
+                    <dd class="col-sm-9">@Model.Usuario?.Telefone</dd>
+
+                    <!-- Data de Nascimento -->
+                    <dt class="col-sm-3 fw-bold">Data de Nascimento</dt>
+                    <dd class="col-sm-9">@Model.Usuario?.DataNascimento</dd>
+
+                    <!-- Especialidade -->
+                    <dt class="col-sm-3 fw-bold">
+                        @Html.DisplayNameFor(m => m.Especialidade)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Html.DisplayFor(m => m.Especialidade)
+                    </dd>
+
+                    <!-- Data de Contratação -->
+                    <dt class="col-sm-3 fw-bold">
+                        @Html.DisplayNameFor(m => m.DataContratacao)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Html.DisplayFor(m => m.DataContratacao)
+                    </dd>
+
+                    <!-- Status -->
+                    <dt class="col-sm-3 fw-bold">
+                        @Html.DisplayNameFor(m => m.Status)
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Html.DisplayFor(m => m.Status)
+                    </dd>
+
+                </dl>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-danger">Editar</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

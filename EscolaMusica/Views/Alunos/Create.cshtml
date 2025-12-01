@@ -1,0 +1,84 @@
+﻿@model EscolaMusica.ViewModels.AlunoCadastroViewModel;
+
+@{
+    ViewData["Title"] = "Cadastrar Novo Aluno";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content">
+
+            <div class="row form-box ">
+                <div class="form-header">
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+                <div class="col-md-12">
+                    <form asp-action="Create">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <h2>Dados de Acesso e Pessoais</h2>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label asp-for="Email" class="control-label"></label>
+                                <input asp-for="Email" class="form-control" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label asp-for="NomeCompleto" class="control-label"></label>
+                                <input asp-for="NomeCompleto" class="form-control" />
+                                <span asp-validation-for="NomeCompleto" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-4 form-group">
+                                <label asp-for="CPF" class="control-label"></label>
+                                <input asp-for="CPF" class="form-control" />
+                                <span asp-validation-for="CPF" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 form-group">
+                                <label asp-for="Telefone" class="control-label"></label>
+                                <input asp-for="Telefone" class="form-control" />
+                                <span asp-validation-for="Telefone" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4 form-group">
+                                <label asp-for="DataNascimento" class="control-label"></label>
+                                <input asp-for="DataNascimento" class="form-control" />
+                                <span asp-validation-for="DataNascimento" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label asp-for="Senha" class="control-label"></label>
+                                <input asp-for="Senha" class="form-control" />
+                                <span asp-validation-for="Senha" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label asp-for="ConfirmaSenha" class="control-label"></label>
+                                <input asp-for="ConfirmaSenha" class="form-control" />
+                                <span asp-validation-for="ConfirmaSenha" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                            <button type="submit" value="Salvar" class="btn btn-danger text-uppercase">Salvar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

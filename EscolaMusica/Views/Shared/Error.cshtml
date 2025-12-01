@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = $"Erro {ViewBag.StatusCode}";
+}
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content my-5 ">
+            <div class="text-center mt-5">
+                <h1 class="display-4 text-secondary">@ViewBag.StatusCode</h1>
+                <h2 class="mb-4">Ocorreu um Erro</h2>
+
+                <p class="lead">
+                    Sua solicitação resultou em um erro desconhecido (Código: @ViewBag.StatusCode).
+                </p>
+                <p>
+                    Tente voltar à página anterior ou navegue para a página inicial.
+                </p>
+
+                <a asp-controller="Home" asp-action="Index" class="btn btn-dark mt-3">
+                    Voltar para a Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

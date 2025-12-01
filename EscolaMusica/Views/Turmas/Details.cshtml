@@ -1,0 +1,145 @@
+﻿@model EscolaMusica.Models.Turma
+
+@{
+    ViewData["Title"] = "Detalhes da Turma";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5 w-100">
+        <div class="container hero-content">
+
+            <div class="form-box shadow-lg">
+                <div class="form-header mb-4">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
+                </div>
+
+                <dl class="row">
+
+                    <dl class="row">
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nome)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Nome)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Curso)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Curso.Nome)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.StatusTurma)</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge @(Model.StatusTurma == StatusTurma.Ativa ? "bg-success" : "bg-warning")">
+                                @Html.DisplayFor(model => model.StatusTurma)
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Professor)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Professor.Usuario.NomeCompleto)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Curso.Valor)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Curso.Valor)</dd>
+
+                        <hr class="my-3" />
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DiaSemana)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.DiaSemana)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Turno)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Turno)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DataInicio)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.DataInicio)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DataFim)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.DataFim)</dd>
+
+                        <hr class="my-3" />
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Sala)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Sala.Nome)</dd>
+
+                        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Sala.Localizacao)</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Sala.Localizacao)</dd>
+
+
+                    </dl>
+
+                <div class="d-flex justify-content-between mt-4">
+            </div>
+                    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-danger">Editar</a>
+                    }
+                </div>
+
+            @if (User.IsInRole("Admin") || User.IsInRole("Professor"))
+            {
+                <div class="bg-dark p-4 mt-5" style="border-radius:12px">
+
+                    <h2 class="table-header-red">Alunos Matriculados </h2>
+                    @* (@Model.Matriculas.Count) *@
+
+                    @if (Model.Matriculas == null || !Model.Matriculas.Any())
+                    {
+                        <p>Nenhum aluno está matriculado nesta turma atualmente.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive shadow-sm">
+                            <table class="table table-dark table-striped table-hover align-middle text-white">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Aluno</th>
+                                        <th>Email</th>
+                                        <th>Status da Matrícula</th>
+                                        <th>Data da Matrícula</th>
+                                        <th>Conceito</th>
+                                        @* <th>Ações</th>  *@
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var matricula in Model.Matriculas.OrderBy(m => m.Aluno.Usuario.NomeCompleto))
+                                    {
+                                        <tr>
+                                            <td>@matricula.Aluno.Usuario.NomeCompleto</td>
+                                            <td>@matricula.Aluno.Usuario.Email</td>
+                                            <td>
+                                                @{
+                                                    // Lógica de classe para o badge
+                                                    string badgeClass = matricula.Status == StatusMatricula.Ativa ? "bg-success" :
+                                                    (matricula.Status == StatusMatricula.Cancelada ? "bg-danger" : "bg-warning");
+                                                }
+                                                <span class="badge @badgeClass">
+                                                    @Html.DisplayFor(m => matricula.Status)
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @matricula.DataMatricula.ToShortDateString()
+                                            </td>
+
+                                            <td colspan="2">
+                                                
+                                                <form asp-controller="Professores" asp-action="AtualizarConceito" method="post" class="d-flex align-items-center gap-2">
+
+                                                    <input type="hidden" name="matriculaId" value="@matricula.Id" />
+
+                                                    <div style="min-width: 150px;">
+                                                        <select name="conceito" class="form-control form-control-sm"
+                                                                asp-for="@matricula.Conceito"
+                                                                asp-items="Html.GetEnumSelectList<Conceito>()">
+                                                        </select>
+                                                    </div>
+
+                                                    <button type="submit" class="btn btn-sm btn-danger">Salvar</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

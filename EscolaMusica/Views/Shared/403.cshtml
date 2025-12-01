@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Acesso não autorizado";
+}
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content my-5 ">
+            <div class="text-center mt-5">
+                <h1 class="display-4 text-danger">403</h1>
+                <h2 class="mb-4">Acesso não autorizado</h2>
+
+                <p class="lead">
+                    Você não tem permissão para acessar esta página.
+                </p>
+
+                <a asp-controller="Home" asp-action="Index" class="btn btn-dark mt-3">
+                    Voltar para a Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

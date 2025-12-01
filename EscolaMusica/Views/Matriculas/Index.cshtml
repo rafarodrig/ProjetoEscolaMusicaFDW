@@ -1,0 +1,99 @@
+﻿@model IEnumerable<EscolaMusica.Models.Matricula>
+
+@{
+    ViewData["Title"] = "Matriculas";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content my-5 ">
+
+            <div class="text-uppercase mb-5">
+                <h1>
+                    <span class="linha-maior">@ViewData["Title"]</span>
+                </h1>
+            </div>
+
+            <!-- BOTÃO CADASTRAR -------------------------------------------------------->
+            <div class="mb-3">
+                <a asp-action="Create" class="btn btn-danger btn-lg shadow-sm px-4">
+                    Cadastrar Nova Matricula
+                </a>
+            </div>
+
+            <!-- TABELA DE PROFESSORES ------------------------------------------------------->
+            <div class="table-responsive shadow-sm ">
+                <table class="table table-dark table-striped table-hover align-middle text-white rounded">
+                    <thead>
+                        <tr>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Aluno)
+                            </th>
+                            <th>
+                                Detalhes da Turma
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.DataMatricula)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Status)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.Conceito)
+                            </th>
+                            <th>
+                                Ações
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong>@Html.DisplayFor(modelItem => item.Aluno.Usuario.NomeCompleto)</strong>
+                                    <br />
+                                    <small>CPF: @item.Aluno.Usuario.CPF</small>
+                                </td>
+                                <td>
+                                    @if (item.Turma != null)
+                                    {
+                                        <strong>@Html.DisplayFor(modelItem => item.Turma.Nome)</strong>
+                                        <br />
+                                        <small>
+                                            @Html.DisplayFor(modelItem => item.Turma.DiaSemana) -
+                                            @Html.DisplayFor(modelItem => item.Turma.Turno)
+                                        </small>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-warning">Turma Não Atribuída</span>
+                                    }
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DataMatricula)
+                                </td>
+                                <td>
+                                    @* <span class="badge @(item.Status == StatusMatricula.Ativa ? "bg-success" : (item.Status == StatusMatricula.Cancelada ? "bg-danger" : "bg-warning"))"> *@
+                                        @Html.DisplayFor(modelItem => item.Status)
+                                    @* </span> *@
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Conceito)
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2 ">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-dark">Editar</a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Detalhes</a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Excluir</a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,74 @@
+﻿@model EscolaMusica.ViewModels.ProfessorPerfilViewModel
+
+@{
+    ViewData["Title"] = "Meu Perfil";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content">
+
+            <div class="row form-box ">
+                <div class="form-header">
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+
+                <form asp-controller="Professores" asp-action="MeuPerfil">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <input type="hidden" asp-for="UsuarioId" />
+                    <input type="hidden" asp-for="ProfessorId" />
+                    <br />
+                    <h2> Dados Pessoais e de Acesso</h2>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label asp-for="NomeCompleto" class="control-label"></label>
+                            <input asp-for="NomeCompleto" class="form-control" />
+                            <span asp-validation-for="NomeCompleto" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label asp-for="Email" class="control-label"></label>
+                            <input asp-for="Email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label asp-for="CPF" class="control-label"></label>
+                            <input asp-for="CPF" class="form-control" />
+                            <span asp-validation-for="CPF" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label asp-for="Telefone" class="control-label"></label>
+                            <input asp-for="Telefone" class="form-control" />
+                            <span asp-validation-for="Telefone" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <br />
+                    <h2>Dados Profissionais</h2>
+
+                    <div class="form-group">
+                        <label asp-for="Especialidade" class="control-label"></label>
+                        <input asp-for="Especialidade" class="form-control" />
+                        <span asp-validation-for="Especialidade" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-5">
+                        <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">Voltar</a>
+                        <button type="submit" value="Salvar Alterações" class="btn btn-danger text-uppercase">Salvar</button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

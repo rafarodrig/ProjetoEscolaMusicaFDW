@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Erro Interno do Servidor";
+}
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content my-5 ">
+            <div class="text-center mt-5">
+                <h1 class="display-4 text-danger">500</h1>
+                <h2 class="mb-4">Erro Interno do Servidor</h2>
+
+                <p class="lead">
+                    Ocorreu um erro inesperado no processamento da sua solicitação.
+                </p>
+
+                <a asp-controller="Home" asp-action="Index" class="btn btn-dark mt-3">
+                    Voltar para a Home
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

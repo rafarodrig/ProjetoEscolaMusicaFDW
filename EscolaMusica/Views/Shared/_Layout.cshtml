@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EscolaDeMusica</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/EscolaDeMusica.styles.css" asp-append-version="true" />
+    @RenderSection("Styles", required: false)
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+            <div class="container">
+
+                <!-- LOGO -->
+                <a class="navbar-brand fw-bold" href="/">
+                    🎵 Escola de Música
+                </a>
+
+                <!-- BOTÃO DO MENU RESPONSIVO -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#guestNavbar"
+                        aria-controls="guestNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- LINKS -->
+                <div class="collapse navbar-collapse" id="guestNavbar">
+
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        @* @if (User.IsInRole("Aluno,Admin"))
+                    {
+            
+                    } *@
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Início</a>
+                        </li>
+                        @if (User.IsInRole("Admin"))
+                        {
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Professores" asp-action="Index">Professores</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Cursos" asp-action="Index">Cursos</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Alunos" asp-action="Index">Alunos</a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Matriculas" asp-action="Index">Matriculas</a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Admin") || User.IsInRole("Aluno") )
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Turmas" asp-action="Index">Turmas</a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Professor"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link " asp-area="" asp-controller="Professores" asp-action="MinhasTurmas">
+                                    Minhas Turmas
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Aluno") || User.IsInRole("Professor") || User.IsInRole("Professor"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Salas" asp-action="Index">Salas</a>
+                            </li>
+                        }
+
+
+                        @if (User.IsInRole("Aluno") || User.IsInRole("Professor"))
+                        {
+                            // Define o controller e a role para o link de perfil
+                            string controller = "";
+                            if (User.IsInRole("Aluno"))
+                            {
+                                controller = "Alunos";
+                            }
+                            else if (User.IsInRole("Professor"))
+                            {
+                                controller = "Professores";
+                            }
+                            else if (User.IsInRole("Admin"))
+                            {
+                                // Se o Admin tiver um Controller próprio, aponte para ele, senão use Aluno/Professor.
+                                controller = "Alunos";
+                            }
+
+                            <li class="nav-item">
+
+                                <a class="nav-link" asp-area="" asp-controller="@controller" asp-action="MeuPerfil">
+                                    Meu Perfil
+                                </a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole("Aluno"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Alunos" asp-action="MinhasMatriculas">Minhas Matrículas</a>
+                            </li>
+                        }
+                    </ul>
+                        <partial name="_LoginPartial" />
+                    </div>
+
+                </div>
+            
+        </nav>
+    </header>
+
+    @* </section> *@
+    <div class="container-fluid p-0">
+        @{
+            // Mensagens de Sucesso
+            if (TempData["Sucesso"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+                    @TempData["Sucesso"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            // Mensagens de Erro (Adicionais)
+            if (TempData["Erro"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+                    @TempData["Erro"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            // Adicione outras chaves se necessário (Aviso, Info)
+        }
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+    <!-- PAGE FOOTER ----------------------------------------------------------------------------------->
+    <footer class="mt-auto bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+
+                <!-- Coluna 1 -->
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Escola de Música</h5>
+                    <p class="small mb-0">
+                        Sistema de gestão de matrículas, turmas e ensalamento.
+                    </p>
+                </div>
+
+                <!-- Coluna 2 -->
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Navegação</h5>
+                    <ul class="list-unstyled small">
+                        <li><a href="/" class="text-decoration-none text-light">Home</a></li>
+                        <li><a asp-controller="Cursos" asp-action="Index" class="text-decoration-none text-light">Cursos</a></li>
+                        <li><a asp-controller="Turmas" asp-action="Index" class="text-decoration-none text-light">Turmas</a></li>
+                        <li><a asp-controller="Matriculas" asp-action="Index" class="text-decoration-none text-light">Matrículas</a></li>
+                    </ul>
+                </div>
+
+                <!-- Coluna 3 -->
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">Contato</h5>
+                    <p class="small mb-1">📍 Unidade Senac</p>
+                    <p class="small mb-1">📞 (51) 99999-9999</p>
+                    <p class="small mb-0">✉️ contato@escolamusica.com</p>
+                </div>
+
+            </div>
+
+            <hr class="border-secondary" />
+
+            <div class="text-center small">
+                © @(DateTime.Now.Year) Escola de Música — Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

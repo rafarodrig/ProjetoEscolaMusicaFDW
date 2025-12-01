@@ -1,0 +1,49 @@
+﻿@model EscolaMusica.Models.Aluno
+
+@{
+    ViewData["Title"] = "Detalhes do Aluno";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5 w-100">
+        <div class="container hero-content">
+
+            <div class="form-box shadow-lg ">
+                <div class="form-header mb-4">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
+                </div>
+                <dl class="row">
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Usuario.NomeCompleto)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Usuario.NomeCompleto)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Usuario.Email)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Usuario.Email)</dd>
+
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Usuario.CPF)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Usuario.CPF)</dd>
+
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Usuario.DataNascimento)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Usuario.DataNascimento)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Usuario.Telefone)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Usuario.Telefone)</dd>
+
+                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DataCadastro)</dt>
+                    <dd class="col-sm-9">@Html.DisplayFor(model => model.DataCadastro)</dd>
+                    
+                </dl>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                    <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-danger">Editar</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+

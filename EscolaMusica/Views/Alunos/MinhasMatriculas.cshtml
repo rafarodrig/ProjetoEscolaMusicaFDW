@@ -1,0 +1,92 @@
+﻿@model IEnumerable<EscolaMusica.ViewModels.MatriculaAlunoViewModel>
+
+@{
+    ViewData["Title"] = "Minhas Matrículas";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content my-5 ">
+
+            <div class="text-uppercase mb-5">
+                <h1>
+                    <span class="linha-maior">@ViewData["Title"]</span>
+                </h1>
+            </div>
+
+
+            <!-- TABELA DE ALUNOS ------------------------------------------------------->
+            @if (!Model.Any())
+            {
+                <div class="alert alert-warning" role="alert">
+                    Você ainda não possui matrículas ativas ou concluídas.
+                </div>
+                <p>
+                    <a asp-controller="Turmas" asp-action="Index" class="btn btn-danger">Ver Turmas Disponíveis</a>
+                </p>
+            }
+            else
+            {
+                <!-- BOTÃO CADASTRAR -------------------------------------------------------->
+                <div class="mb-3">
+                    <a asp-controller="Turmas" asp-action="Index" class="btn btn-danger btn-lg shadow-sm px-4">
+                        Fazer Nova Matricula
+                    </a>
+                </div>
+                <div class="table-responsive shadow-sm">
+                    <table class="table table-dark table-striped table-hover align-middle text-white">
+                        <thead>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.NomeTurma)</th>
+                                <th>@Html.DisplayNameFor(model => model.NomeProfessor)</th>
+                                <th>@Html.DisplayNameFor(model => model.DiaHoraAula)</th>
+                                <th>@Html.DisplayNameFor(model => model.DataMatricula)</th>
+                                <th>@Html.DisplayNameFor(model => model.Conceito)</th>
+                                <th>@Html.DisplayNameFor(model => model.Status)</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.NomeTurma)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.NomeProfessor)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.DiaHoraAula)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.DataMatricula)</td>
+                                    <td>@Html.DisplayFor(modelItem => item.Conceito)</td>
+                                    <td>
+                                        <span class="badge @(item.Status == StatusMatricula.Ativa ? "bg-success" : (item.Status == StatusMatricula.Cancelada ? "bg-danger" : "bg-warning"))">
+                                            @Html.DisplayFor(modelItem => item.Status)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <a asp-controller="Matriculas" asp-action="Details" asp-route-id="@item.MatriculaId" class="btn btn-sm btn-secondary">Detalhes</a>
+                                            @if (item.Status == StatusMatricula.Ativa)
+                                            {
+
+                                                <a asp-controller="Alunos" asp-action="CancelarMatricula" asp-route-matriculaId="@item.MatriculaId" class="btn btn-sm btn-danger">Cancelar</a>
+
+                                            }
+                                        
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+        <
+    </div>
+
+</div>
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
