@@ -51,11 +51,16 @@
                                             <td>@matricula.Aluno.Usuario.Email</td>
                                             <td>
                                                 @{
-                                                    // Lógica de classe para o badge
-                                                    string badgeClass = matricula.Status == StatusMatricula.Ativa ? "bg-success" :
-                                                    (matricula.Status == StatusMatricula.Cancelada ? "bg-danger" : "bg-warning");
+                                                    string statusClass = matricula.Status switch
+                                                    {
+                                                        StatusMatricula.Ativa => "bg-primary",   
+                                                        StatusMatricula.Aprovado => "bg-success",   
+                                                        StatusMatricula.Reprovado => "bg-danger",   
+                                                        StatusMatricula.Cancelada => "bg-warning",  
+                                                        _ => "bg-secondary" 
+                                                    };
                                                 }
-                                                <span class="badge @badgeClass">
+                                                <span class="badge @statusClass">
                                                     @Html.DisplayFor(m => matricula.Status)
                                                 </span>
                                             </td>

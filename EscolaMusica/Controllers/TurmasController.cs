@@ -33,10 +33,10 @@ namespace EscolaMusica.Controllers
             var userId = _userManager.GetUserId(User);
             var turmasInscritasIds = new List<int>();
 
-            // 2. Se o usuário estiver logado (e for um Aluno), carregue as IDs das turmas em que ele está inscrito.
+            // Carrega as IDs das turmas em que o usuario (aluno) estiver logado.
             if (!string.IsNullOrEmpty(userId))
             {
-                // Encontrar o AlunoId
+
                 var alunoId = await _context.Aluno
                     .Where(a => a.UsuarioId == userId)
                     .Select(a => a.Id)
@@ -46,11 +46,10 @@ namespace EscolaMusica.Controllers
                 {
                     // Busca as IDs das Turmas onde o Aluno está Ativo
                     turmasInscritasIds = await _context.Matricula
-                    .Where(m => m.AlunoId == alunoId && m.Status == StatusMatricula.Ativa)
+                    .Where(m => m.AlunoId == alunoId && m.Status != StatusMatricula.Ativa)
                         .Select(m => m.TurmaId.Value)
                         .ToListAsync();
 
-                    // 3. Passar a lista de IDs para a View via ViewData
                     ViewData["TurmasInscritas"] = turmasInscritasIds;
                     ViewData["UserId"] = turmasInscritasIds;
                 }
@@ -84,8 +83,8 @@ namespace EscolaMusica.Controllers
                         ProfessorNome = t.Professor!.Usuario!.NomeCompleto,
                         SalaNome = t.Sala!.Nome,
 
-                        // 🚨 CÁLCULO DA QUANTIDADE DE ALUNOS ATIVOS (Matrículas Ativas) 🚨
-                        AlunosAtivos = t.Matriculas.Count(m => m.Status == StatusMatricula.Ativa)
+                        // CÁLCULO DA QUANTIDADE DE ALUNOS QUE NÃO CANCELARAM A MATRÍCULA 
+                        AlunosAtivos = t.Matriculas.Count(m => m.Status != StatusMatricula.Cancelada)
 
                     })
                     .OrderBy(t => t.Nome)
@@ -127,6 +126,7 @@ namespace EscolaMusica.Controllers
         {
             var professores = _context.Professor
                 .Include(t => t.Usuario) // Incluir o curso para mostrar detalhes
+                .Where(p => p.Status == StatusProfessor.Ativo)
                 .Select(t => new
                 {
                     t.Id,
@@ -201,6 +201,7 @@ namespace EscolaMusica.Controllers
 
             var professores = _context.Professor
             .Include(t => t.Usuario)
+            .Where(p => p.Status == StatusProfessor.Ativo)
             .Select(t => new
             {
                 t.Id,
@@ -223,8 +224,6 @@ namespace EscolaMusica.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, [Bind("Id,DataInicio,Nome,DataFim,Turno,StatusTurma,DiaSemana,CursoId,SalaId,ProfessorId")] Turma turma)
         {
-
-
 
             if (id != turma.Id)
             {
@@ -376,42 +375,42 @@ namespace EscolaMusica.Controllers
             // O CountAsync aplica o filtro antes de contar, otimizando a consulta no banco.
             return await _context.Matricula
                                  .CountAsync(m => m.TurmaId == turmaId &&
-                                                  m.Status == StatusMatricula.Ativa);
+                                                  m.Status != StatusMatricula.Cancelada );
         }
     
 
-private async Task ProcessarConclusaoTurma(int turmaId)
-        {
-            // A. Buscar todas as matrículas ativas da turma, incluindo o conceito.
-            var matriculasAtivas = await _context.Matricula
-                .Where(m => m.TurmaId == turmaId && m.Status == StatusMatricula.Ativa)
-                .ToListAsync();
-
-            foreach (var matricula in matriculasAtivas)
-            {
-
-                // Se a matrícula não tiver conceito (o que não deveria ocorrer, mas é bom verificar)
-                if (matricula.Conceito == Conceito.NaoAvaliado)
+        private async Task ProcessarConclusaoTurma(int turmaId)
                 {
-                    matricula.Status = StatusMatricula.Reprovado;
-                }
-                else if (matricula.Conceito == Conceito.A ||
-                         matricula.Conceito == Conceito.B ||
-                         matricula.Conceito == Conceito.C)
-                {
-                    // APROVADO
-                    matricula.Status = StatusMatricula.Aprovado;
-                }
-                else
-                {
-                    matricula.Status = StatusMatricula.Reprovado;
-                }
+                    // A. Buscar todas as matrículas ativas da turma, incluindo o conceito.
+                    var matriculasAtivas = await _context.Matricula
+                        .Where(m => m.TurmaId == turmaId && m.Status == StatusMatricula.Ativa)
+                        .ToListAsync();
 
-                _context.Update(matricula);
-            }
+                    foreach (var matricula in matriculasAtivas)
+                    {
+
+                        // Se a matrícula não tiver conceito (o que não deveria ocorrer, mas é bom verificar)
+                        if (matricula.Conceito == Conceito.NaoAvaliado)
+                        {
+                            matricula.Status = StatusMatricula.Reprovado;
+                        }
+                        else if (matricula.Conceito == Conceito.A ||
+                                 matricula.Conceito == Conceito.B ||
+                                 matricula.Conceito == Conceito.C)
+                        {
+                            // APROVADO
+                            matricula.Status = StatusMatricula.Aprovado;
+                        }
+                        else
+                        {
+                            matricula.Status = StatusMatricula.Reprovado;
+                        }
+
+                        _context.Update(matricula);
+                    }
 
        
-            await _context.SaveChangesAsync();
-        }
-    }
+                    await _context.SaveChangesAsync();
+                }
+            }
 }

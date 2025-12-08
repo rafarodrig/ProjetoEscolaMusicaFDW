@@ -345,7 +345,6 @@ namespace EscolaMusica.Controllers
                 return View(model);
             }
 
-            // 1. Buscar o ApplicationUser e o modelo de extensão
             var usuario = await _userManager.FindByIdAsync(model.UsuarioId);
             var professor = await _context.Professor.FirstOrDefaultAsync(a => a.UsuarioId == model.UsuarioId);
 
@@ -371,23 +370,25 @@ namespace EscolaMusica.Controllers
                 }
             }
 
+            // Formata os campos 
             model.NomeCompleto = model.NomeCompleto.Trim().CapitalizarNome();
             model.Email = model.Email.Trim();
             model.Especialidade = model.Especialidade.Trim().CapitalizarPrimeiraLetra();
-            // 2. Atualizar dados do USUARIO (Identity)
+
+            // Atualiza dados do USUARIO (Identity)
             usuario.NomeCompleto = model.NomeCompleto;
             usuario.CPF = model.CPF;
             usuario.Email = model.Email;
             usuario.Telefone = model.Telefone;
             usuario.UserName = model.Email;
 
-            // 3. Mapear e Atualizar dados do PROFESSOR (Entidade)
+            // Atualiza dados do PROFESSOR (Extensão)
             professor.Especialidade = model.Especialidade;
 
             _context.Update(professor);
             await _context.SaveChangesAsync();
 
-            // 3. Atualizar dados da extensão Aluno (se aplicável)
+            // Atualizar dados da extensão Aluno (se aplicável)
             if (professor != null)
             {
                 // aluno.InstrumentoPrincipal = model.InstrumentoPrincipal; // Exemplo de atualização
@@ -401,15 +402,16 @@ namespace EscolaMusica.Controllers
             if (result.Succeeded)
             {
                 TempData["Sucesso"] = "Seu perfil foi atualizado com sucesso!";
-                // Atualizar o nome na sessão para refletir o novo nome imediatamente
+                // Atualiza o nome na sessão para refletir o novo nome imediatamente
                 await _userManager.UpdateNormalizedUserNameAsync(usuario);
 
                 return RedirectToAction(nameof(MeuPerfil));
             }
 
-            // Se falhar (ex: email já em uso), adicione erros e retorne a View
+            
             foreach (var error in result.Errors)
             {
+                // Adiciona erros do Identity ao ModelState para exibição na View
                 ModelState.AddModelError(string.Empty, error.Description);
             }
 
@@ -420,10 +422,10 @@ namespace EscolaMusica.Controllers
         [Authorize(Roles = "Professor")]
         public async Task<IActionResult> MinhasTurmas()
         {
-            // 1. Obter o ID do usuário logado (ApplicationUser.Id)
+            // Busca o ID do usuário logado
             var userId = _userManager.GetUserId(User);
 
-            // 2. Buscar o ID do Professor (modelo de extensão)
+            // Busca o ID do Professor
             var professor = await _context.Professor
                 .FirstOrDefaultAsync(p => p.UsuarioId == userId);
 
@@ -433,14 +435,8 @@ namespace EscolaMusica.Controllers
                 return RedirectToAction("Index", "Home");
             }
 
-            // 3. Buscar todas as Turmas associadas a este ProfessorId
-            //var turmas = await _context.Turma
-            //    .Include(t => t.Curso) // Incluir o curso para exibir o nome
-            //    .Where(t => t.ProfessorId == professor.Id)
-            //    .OrderByDescending(t => t.DataInicio) // Ordenar pela mais recente
-            //    .ToListAsync();
-
-                var turmasListagem = await _context.Turma
+            // Busca as Turmas associadas a este professor
+            var turmasListagem = await _context.Turma
             .Include(t => t.Curso)
             .Where(t => t.ProfessorId == professor.Id)
             .Select(t => new TurmaListagemViewModel
@@ -456,8 +452,8 @@ namespace EscolaMusica.Controllers
                 ProfessorNome = t.Professor!.Usuario!.NomeCompleto,
                 SalaNome = t.Sala!.Nome,
 
-                // 🚨 CÁLCULO DA QUANTIDADE DE ALUNOS ATIVOS (Matrículas Ativas) 🚨
-                AlunosAtivos = t.Matriculas.Count(m => m.Status == StatusMatricula.Ativa)
+                // CÁLCULO DA QUANTIDADE DE ALUNOS QUE NÃO CANCELARAM A MATRÍCULA
+                AlunosAtivos = t.Matriculas.Count(m => m.Status != StatusMatricula.Cancelada)
 
             })
             .OrderByDescending(t => t.DataInicio)
@@ -483,7 +479,7 @@ namespace EscolaMusica.Controllers
                 return RedirectToAction(nameof(MinhasTurmas));
             }
 
-            // 2. Buscar e atualizar a Matrícula
+            // Busca e atualiza a Matrícula
             var matricula = await _context.Matricula
                 .Include(m => m.Turma)
                 .FirstOrDefaultAsync(m => m.Id == matriculaId && m.Turma.ProfessorId == professor.Id);
@@ -494,9 +490,8 @@ namespace EscolaMusica.Controllers
                 return RedirectToAction(nameof(MinhasTurmas));
             }
 
-            // 3. Aplicar e Salvar o novo Conceito
-            matricula.Conceito = conceito; // Supondo que Conceito seja uma string no modelo Matricula
-                                           // Se Conceito for uma Enum diretamente, apenas matricula.Conceito = conceito;
+            // Aplica e Salva o novo Conceito
+            matricula.Conceito = conceito;
 
             try
             {
@@ -509,7 +504,6 @@ namespace EscolaMusica.Controllers
                 TempData["Erro"] = "Erro ao salvar o conceito.";
             }
 
-            // Redireciona para a mesma página (MinhasTurmas) ou detalhes da turma
             return RedirectToAction("Details", "Turmas", new { id = matricula.TurmaId });
         }
     }
