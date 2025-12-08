@@ -164,10 +164,13 @@
                     <div class="col-md-4 mb-3">
                         <h5 class="fw-bold fs-3">Navegação</h5>
                         <ul class="list-unstyled small">
-                            <li><a href="/" class="">Home</a></li>
 
+                                <li><a asp-controller="Home" asp-action="Index" class="">Início</a></li>
+                            @if (User.IsInRole("Professor") || User.IsInRole("Aluno") || User.IsInRole("Admin"))
+                            {
                             <li><a asp-controller="Turmas" asp-action="Index" class="">Turmas</a></li>
                             <li><a asp-controller="Salas" asp-action="Index" class="">Salas</a></li>
+                            }
 
                             @if(User.IsInRole("Admin"))
                             {
