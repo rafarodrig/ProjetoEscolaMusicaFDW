@@ -13,7 +13,7 @@ namespace EscolaMusica.Models
 
         [Display(Name = "Descrição")]
         [StringLength(500, ErrorMessage = "A descrição deve ter no máximo 500 caracteres.")]
-        public string Descricao { get; set; } = string.Empty;
+        public string? Descricao { get; set; } = "Nenhuma";
 
         [Required(ErrorMessage = "A carga horária é obrigatória.")]
         [Display(Name = "Carga horária (horas)")]

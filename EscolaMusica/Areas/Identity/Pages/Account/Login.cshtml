@@ -5,62 +5,62 @@
     ViewData["Title"] = "Entrar";
 }
 
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5 w-100">
-        <div class="container hero-content">
-
-            <div class="row justify-content-center">
-                <div class="col-md-4 form-box">
-
-                    <div class="form-header mb-4 text-center">
-                        <h1 class="text-uppercase">@ViewData["Title"]</h1>
-                        <p class="text-white-50">Acesse sua conta</p>
-                    </div>
-
-                    <section>
-                        <form id="account" method="post">
-                            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-
-                            <!-- EMAIL -->
-                            <div class="form-group mb-3">
-                                <label asp-for="Input.Email" class="control-label"></label>
-                                <input asp-for="Input.Email" class="form-control" autocomplete="username" />
-                                <span asp-validation-for="Input.Email" class="text-danger"></span>
-                            </div>
-
-                            <!-- SENHA -->
-                            <div class="form-group mb-3">
-                                <label asp-for="Input.Password" class="control-label"></label>
-                                <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
-                                <span asp-validation-for="Input.Password" class="text-danger"></span>
-                            </div>
-
-                            <!-- LEMBRAR -->
-                            <div class="form-check mb-3">
-                                <input class="form-check-input" asp-for="Input.RememberMe" />
-                                <label class="form-check-label" asp-for="Input.RememberMe"></label>
-                            </div>
-
-                            <!-- BOTÃO -->
-                            <button id="login-submit" type="submit" class="w-100 btn btn-danger btn-lg text-uppercase">
-                                Entrar
-                            </button>
-
-                            <!-- LINKS -->
-                            <div class="mt-4 text-center">
-                                @* <p><a id="forgot-password" asp-page="./ForgotPassword" class="text-decoration-none">Esqueceu a senha?</a></p> *@
-                                <p><a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl" class="text-decoration-none">Criar nova conta</a></p>
-                                @* <p><a id="resend-confirmation" asp-page="./ResendEmailConfirmation" class="text-decoration-none">Reenviar confirmação de e-mail</a></p> *@
-                            </div>
-                        </form>
-                    </section>
-
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center  ">
+            <div class="form-box m-auto col-sm-8 col-xl-6 ">
+                <div class="form-header mb-5">
+                    <h1 class="text-center ">@ViewData["Title"]</h1>
+                    <p class="text-white-50 fs-5">Acesse sua conta</p>
                 </div>
-            </div>
+                <section>
+                    <form id="account" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
+                        <!-- EMAIL -->
+                        <div class="form-group mb-3">
+                            <label asp-for="Input.Email" class="control-label"></label>
+                            <input asp-for="Input.Email" class="form-control" autocomplete="username" />
+                            <span asp-validation-for="Input.Email" class="text-danger"></span>
+                        </div>
+
+                        <!-- SENHA -->
+                        <div class="form-group mb-3">
+                            <label asp-for="Input.Password" class="control-label"></label>
+                            <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <!-- LEMBRAR -->
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" asp-for="Input.RememberMe" />
+                            <label class="form-check-label" asp-for="Input.RememberMe"></label>
+                        </div>
+
+                        <!-- BOTÃO -->
+                        <button id="login-submit" type="submit" class="w-100 btn btn-danger btn-lg text-uppercase">
+                            Entrar
+                        </button>
+
+                        <!-- LINKS -->
+                        <div class="mt-4 text-center">
+                            @* <p><a id="forgot-password" asp-page="./ForgotPassword" class="text-decoration-none">Esqueceu a senha?</a></p> *@
+                            <p class="mt-4 text-center">
+                                <a asp-page="./Register" class="text-danger fw-semibold" asp-route-returnUrl="@Model.ReturnUrl">
+                                    Criar nova conta
+                                </a>
+                            </p>
+                            @* <p><a id="resend-confirmation" asp-page="./ResendEmailConfirmation" class="text-decoration-none">Reenviar confirmação de e-mail</a></p> *@
+                        </div>
+                    </form>
+                </section>
+
+            </div>
         </div>
+
     </div>
 </div>
+
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

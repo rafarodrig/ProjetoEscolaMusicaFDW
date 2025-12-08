@@ -36,14 +36,14 @@ namespace EscolaMusica.Models
 
     public enum StatusMatricula
     {
+        [Display(Name = "Em Andamento")]
         Ativa = 1,
 
-        [Display(Name = "Concluída")]
-        Concluida = 2,
+        Aprovado = 2,
+        
+        Reprovado = 3,
 
-        Cancelada = 3,
-
-        Trancada = 4
+        Cancelada = 4,
     }
     public enum Conceito
     {

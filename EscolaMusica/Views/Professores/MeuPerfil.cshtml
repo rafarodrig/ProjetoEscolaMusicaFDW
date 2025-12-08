@@ -4,13 +4,12 @@
     ViewData["Title"] = "Meu Perfil";
 }
 
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5">
-        <div class="container hero-content">
-
-            <div class="row form-box ">
-                <div class="form-header">
-                    <h1>@ViewData["Title"]</h1>
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center flex-column ">
+            <div class="form-box m-auto col-xs-8 col-xl-8 ">
+                <div class="form-header mb-5">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
                 </div>
 
                 <form asp-controller="Professores" asp-action="MeuPerfil">
@@ -18,7 +17,6 @@
 
                     <input type="hidden" asp-for="UsuarioId" />
                     <input type="hidden" asp-for="ProfessorId" />
-                    <br />
                     <h2> Dados Pessoais e de Acesso</h2>
 
                     <div class="row">

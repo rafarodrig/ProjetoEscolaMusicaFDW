@@ -9,7 +9,7 @@ namespace EscolaMusica.Models
         [Required(ErrorMessage = "A especialidade é obrigatória.")]
         [Display(Name = "Instrumento principal / especialidade")]
         [MaxLength(60, ErrorMessage = "A especialidade pode ter no máximo 60 caracteres.")]
-        public string Especialidade { get; set; } = string.Empty;
+        public string Especialidade { get; set; } = "Não definido";
 
         [Display(Name = "Data de contratação")]
         [DataType(DataType.Date)]

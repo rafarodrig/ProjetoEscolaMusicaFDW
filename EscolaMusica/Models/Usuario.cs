@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 
 namespace EscolaMusica.Models
 {
+        [Index(nameof(CPF), IsUnique = true)]
     public class Usuario : IdentityUser
     {
         [Required(ErrorMessage = "O nome é obrigatório.")]

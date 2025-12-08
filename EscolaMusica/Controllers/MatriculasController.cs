@@ -63,8 +63,28 @@ namespace EscolaMusica.Controllers
         // GET: Matriculas/Create
         public IActionResult Create()
         {
-            ViewData["AlunoId"] = new SelectList(_context.Aluno, "Id", "Id");
-            ViewData["TurmaId"] = new SelectList(_context.Turma, "Id", "Id");
+            var turmasDisponiveis = _context.Turma
+                .Include(t => t.Curso) // Incluir o curso para mostrar detalhes
+                .Select(t => new
+                {
+                    t.Id,
+                    NomeCompleto = $"({t.Nome}) {t.DiaSemana} - {t.Turno}"
+                })
+                .ToList();
+
+            var alunos = _context.Aluno
+                .Include(a => a.Usuario)
+                .Select(a => new
+                {
+                    a.Id,
+                    NomeCompleto = $"{a.Usuario.NomeCompleto} - CPF: {a.Usuario.CPF}"
+                })
+                .ToList();
+
+
+            ViewData["AlunoId"] = new SelectList(alunos, "Id", "NomeCompleto");
+            ViewData["TurmaId"] = new SelectList(turmasDisponiveis, "Id", "NomeCompleto");
+
             return View();
         }
 
@@ -75,37 +95,57 @@ namespace EscolaMusica.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Id,AlunoId,TurmaId,DataMatricula,Conceito,Status")] Matricula matricula)
         {
-            // Verifica primeiro se o modelo está válido com base nas Data Annotations
+            
             if (ModelState.IsValid)
             {
 
-                // 1. Verifica se já existe uma matrícula para este Aluno e Turma.
                 bool jaExiste = await _context.Matricula
                     .AnyAsync(m => m.AlunoId == matricula.AlunoId &&
                                    m.TurmaId == matricula.TurmaId);
 
                 if (jaExiste)
                 {
-                    // 2. Adiciona um erro ao ModelState se for duplicado
-                    ModelState.AddModelError(string.Empty, "Este aluno já está matriculado nesta turma.");
+                    TempData["Erro"] = $"Este aluno já está matriculado nesta turma.";
+                    //ModelState.AddModelError(string.Empty, "Este aluno já está matriculado nesta turma.");
                 }
                 else
                 {
-                    // 3. Se não for duplicado, prossegue com a criação.
                     try
                     {
                         _context.Add(matricula);
                         await _context.SaveChangesAsync();
+                        TempData["Sucesso"] = $"Matricula criada com sucesso";
                         return RedirectToAction(nameof(Index));
                     }
                     catch (DbUpdateException)
                     {
-                        ModelState.AddModelError(string.Empty, "Erro ao salvar. Verifique se o aluno já possui uma matrícula ativa para esta turma.");
+                        TempData["Erro"] = "Erro ao salvar. Verifique se o aluno já possui uma matrícula ativa para esta turma.";
+                        //ModelState.AddModelError(string.Empty, "Erro ao salvar. Verifique se o aluno já possui uma matrícula ativa para esta turma.");
                     }
                 }
             }
-            ViewData["AlunoId"] = new SelectList(_context.Aluno, "Id", "Id", matricula.AlunoId);
-            ViewData["TurmaId"] = new SelectList(_context.Turma, "Id", "Id", matricula.TurmaId);
+
+            var turmasDisponiveis = _context.Turma
+            .Include(t => t.Curso) 
+            .Select(t => new
+            {
+                t.Id,
+                NomeCompleto = $"({t.Nome}) {t.DiaSemana} - {t.Turno}"
+            })
+            .ToList();
+
+            var alunos = _context.Aluno
+                .Include(a => a.Usuario)
+                .Select(a => new
+                {
+                    a.Id,
+                    NomeCompleto = $"{a.Usuario.NomeCompleto} - CPF: {a.Usuario.CPF}"
+                })
+                .ToList();
+
+
+            ViewData["AlunoId"] = new SelectList(alunos, "Id", "NomeCompleto", matricula.AlunoId);
+            ViewData["TurmaId"] = new SelectList(turmasDisponiveis, "Id", "NomeCompleto", matricula.TurmaId);
             return View(matricula);
         }
 
@@ -119,19 +159,39 @@ namespace EscolaMusica.Controllers
             }
 
             var matricula = await _context.Matricula
-                  // 🚨 Adicionar Includes para obter os dados 🚨
                   .Include(m => m.Aluno)
-                      .ThenInclude(a => a.Usuario) // Para ter Nome e Email do Aluno
+                      .ThenInclude(a => a.Usuario) 
                   .Include(m => m.Turma)
-                      .ThenInclude(t => t.Curso) // Para ter Nome do Curso e Turma
+                      .ThenInclude(t => t.Curso) 
                   .FirstOrDefaultAsync(m => m.Id == id);
 
             if (matricula == null)
             {
                 return NotFound();
             }
-            ViewData["AlunoId"] = new SelectList(_context.Aluno, "Id", "Id", matricula.AlunoId);
-            ViewData["TurmaId"] = new SelectList(_context.Turma, "Id", "Id", matricula.TurmaId);
+
+
+            var turmasDisponiveis = _context.Turma
+                .Include(t => t.Curso) 
+                .Select(t => new
+                {
+                    t.Id,
+                    NomeCompleto = $"({t.Nome}) {t.DiaSemana} - {t.Turno}"
+                })
+                .ToList();
+
+            var alunos = _context.Aluno
+                .Include(a => a.Usuario)
+                .Select(a => new
+                {
+                    a.Id,
+                    NomeCompleto = $"{a.Usuario.NomeCompleto} - CPF: {a.Usuario.CPF}"
+                })
+                .ToList();
+
+
+            ViewData["AlunoId"] = new SelectList(alunos, "Id", "NomeCompleto", matricula.AlunoId);
+            ViewData["TurmaId"] = new SelectList(turmasDisponiveis, "Id", "NomeCompleto", matricula.TurmaId);
             return View(matricula);
         }
 
@@ -145,7 +205,8 @@ namespace EscolaMusica.Controllers
         {
             if (id != matricula.Id)
             {
-                return NotFound();
+                TempData["Erro"] = "A matrícula informada não foi encontrada.";
+                return RedirectToAction(nameof(Index));
             }
 
             if (ModelState.IsValid)
@@ -154,22 +215,49 @@ namespace EscolaMusica.Controllers
                 {
                     _context.Update(matricula);
                     await _context.SaveChangesAsync();
+
+                    TempData["Sucesso"] = "Dados da matrícula foram atualizados com sucesso!";
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
                     if (!MatriculaExists(matricula.Id))
                     {
-                        return NotFound();
+                        TempData["Erro"] = "A matrícula não existe mais no banco de dados.";
+                        return RedirectToAction(nameof(Index));
                     }
                     else
                     {
-                        throw;
+                        TempData["Erro"] = "Ocorreu um erro ao atualizar a matrícula. Tente novamente.";
+                        return RedirectToAction(nameof(Index));
                     }
                 }
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["AlunoId"] = new SelectList(_context.Aluno, "Id", "Id", matricula.AlunoId);
-            ViewData["TurmaId"] = new SelectList(_context.Turma, "Id", "Id", matricula.TurmaId);
+
+            // Se chegou aqui, houve erro de validação — manter mensagem amigável
+            TempData["Erro"] = "Não foi possível salvar as alterações. Verifique os dados e tente novamente.";
+
+            var turmasDisponiveis = _context.Turma
+                .Include(t => t.Curso)
+                .Select(t => new
+                {
+                    t.Id,
+                    NomeCompleto = $"({t.Nome}) {t.DiaSemana} - {t.Turno}"
+                })
+                .ToList();
+
+            var alunos = _context.Aluno
+                .Include(a => a.Usuario)
+                .Select(a => new
+                {
+                    a.Id,
+                    NomeCompleto = $"{a.Usuario.NomeCompleto} - CPF: {a.Usuario.CPF}"
+                })
+                .ToList();
+
+            ViewData["AlunoId"] = new SelectList(alunos, "Id", "NomeCompleto", matricula.AlunoId);
+            ViewData["TurmaId"] = new SelectList(turmasDisponiveis, "Id", "NomeCompleto", matricula.TurmaId);
+
             return View(matricula);
         }
 
@@ -209,6 +297,7 @@ namespace EscolaMusica.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TempData["Sucesso"] = $"Matricula excluida com sucesso";
             return RedirectToAction(nameof(Index));
         }
 

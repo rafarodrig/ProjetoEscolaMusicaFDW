@@ -64,8 +64,11 @@ namespace EscolaMusica.Controllers
             {
                 _context.Add(sala);
                 await _context.SaveChangesAsync();
+                TempData["Sucesso"] = "Sala criada com sucesso!";
                 return RedirectToAction(nameof(Index));
             }
+
+            TempData["Erro"] = "Não foi possível criar a sala. Verifique os dados.";
             return View(sala);
         }
 
@@ -96,7 +99,8 @@ namespace EscolaMusica.Controllers
         {
             if (id != sala.Id)
             {
-                return NotFound();
+                TempData["Erro"] = "A sala informada não foi encontrada.";
+                return RedirectToAction(nameof(Index));
             }
 
             if (ModelState.IsValid)
@@ -105,20 +109,30 @@ namespace EscolaMusica.Controllers
                 {
                     _context.Update(sala);
                     await _context.SaveChangesAsync();
+
+                    TempData["Sucesso"] = "Sala atualizada com sucesso!";
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
                     if (!SalaExists(sala.Id))
                     {
-                        return NotFound();
+                        TempData["Erro"] = "A sala não existe mais no sistema.";
+                        return RedirectToAction(nameof(Index));
                     }
                     else
                     {
+                        TempData["Erro"] = "Erro de concorrência ao atualizar a sala. Tente novamente.";
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
+                catch (Exception)
+                {
+                    TempData["Erro"] = "Ocorreu um erro inesperado ao salvar as alterações.";
+                    return RedirectToAction(nameof(Index));
+                }
             }
+            TempData["Erro"] = "Existem erros no formulário. Verifique os campos e tente novamente.";
             return View(sala);
         }
 

@@ -3,30 +3,26 @@
 @{
     ViewData["Title"] = "Confirmar Matrícula";
 }
-
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5 w-100">
-        <div class="container hero-content">
-
-            <div class="form-box shadow-lg">
-                <div class="form-header mb-4">
-                    <h1 class="text-center text-uppercase">@ViewData["Title"]</h1>
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center flex-column ">
+            <div class="form-box m-auto col-lg-6 ">
+                <div class="form-header mb-5">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
                 </div>
 
-                <h4 class="text-center mb-4">Confirme sua matrícula na turma abaixo:</h4>
+                <dl class="row px-1">
+                    <dt class="col-sm-6 ">Nome da Turma:</dt>
+                    <dd class="col-sm-6">@Model.Nome</dd>
 
-                <dl class="row">
-                    <dt class="col-sm-3 fw-bold">Nome da Turma:</dt>
-                    <dd class="col-sm-9">@Model.Nome</dd>
+                    <dt class="col-sm-6 ">Curso:</dt>
+                    <dd class="col-sm-6">@Model.Curso.Nome</dd>
 
-                    <dt class="col-sm-3 fw-bold">Curso:</dt>
-                    <dd class="col-sm-9">@Model.Curso.Nome</dd>
+                    <dt class="col-sm-6 ">Professor:</dt>
+                    <dd class="col-sm-6">@Model.Professor.Usuario.NomeCompleto</dd>
 
-                    <dt class="col-sm-3 fw-bold">Professor:</dt>
-                    <dd class="col-sm-9">@Model.Professor.Usuario.NomeCompleto</dd>
-
-                    <dt class="col-sm-3 fw-bold">Dia e Turno:</dt>
-                    <dd class="col-sm-9">@Model.DiaSemana - @Model.Turno</dd>
+                    <dt class="col-sm-6 ">Dia e Turno:</dt>
+                    <dd class="col-sm-6">@Model.DiaSemana - @Model.Turno</dd>
                 </dl>
 
                 <!-- FORM -->
@@ -34,7 +30,7 @@
 
                     <input type="hidden" name="TurmaId" value="@Model.Id" />
 
-                    <div class="d-flex justify-content-between">
+                    <div class="d-flex justify-content-between mt-5">
                         <a asp-controller="Turmas" asp-action="Index" class="btn btn-secondary ">
                             Voltar
                         </a>

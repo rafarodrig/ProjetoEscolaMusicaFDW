@@ -34,7 +34,7 @@
                     </a>
                 </div>
                 <div class="table-responsive shadow-sm">
-                    <table class="table table-dark table-striped table-hover align-middle text-white">
+                    <table class="table table-dark table-striped table-hover align-middle text-white text-center">
                         <thead>
                             <tr>
                                 <th>@Html.DisplayNameFor(model => model.NomeTurma)</th>
@@ -56,12 +56,22 @@
                                     <td>@Html.DisplayFor(modelItem => item.DataMatricula)</td>
                                     <td>@Html.DisplayFor(modelItem => item.Conceito)</td>
                                     <td>
-                                        <span class="badge @(item.Status == StatusMatricula.Ativa ? "bg-success" : (item.Status == StatusMatricula.Cancelada ? "bg-danger" : "bg-warning"))">
+                                        @{
+                                            string statusClass = item.Status switch
+                                            {
+                                                StatusMatricula.Ativa => "bg-primary",
+                                                StatusMatricula.Aprovado => "bg-success",
+                                                StatusMatricula.Reprovado => "bg-danger",
+                                                StatusMatricula.Cancelada => "bg-warnig",
+                                                _ => "bg-secondary"
+                                            };
+                                        }
+                                        <span class="badge @statusClass">
                                             @Html.DisplayFor(modelItem => item.Status)
                                         </span>
                                     </td>
                                     <td>
-                                        <div class="d-flex gap-2">
+                                        <div class="d-flex gap-2 justify-content-center">
                                             <a asp-controller="Matriculas" asp-action="Details" asp-route-id="@item.MatriculaId" class="btn btn-sm btn-secondary">Detalhes</a>
                                             @if (item.Status == StatusMatricula.Ativa)
                                             {

@@ -31,6 +31,15 @@ namespace EscolaMusica.ViewModels
         [Phone]
         [Display(Name = "Telefone")]
         public string Telefone { get; set; } = string.Empty;
+
+
+        [Required(ErrorMessage = "A data de nascimento é obrigatória.")]
+        [Display(Name = "Data de nascimento")]
+        public DateTime DataNascimento { get; set; }
+
+
+
+
     }
 }
 

@@ -4,86 +4,78 @@
     ViewData["Title"] = "Detalhes da Matricula";
 }
 
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5 w-100">
-        <div class="container hero-content">
-
-            <div class="form-box shadow-lg">
-                <div class="form-header mb-4">
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center flex-column ">
+            <div class="form-box m-auto col-lg-8 col-xl-6 ">
+                <div class="form-header">
                     <h1 class="text-center">@ViewData["Title"]</h1>
                 </div>
+                <div class="my-5">
+                    <dl class="row px-1">
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Aluno.Usuario.NomeCompleto)</dt>
+                        <dd class="col-sm-6">@Html.DisplayFor(model => model.Aluno.Usuario.NomeCompleto)</dd>
 
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Aluno.Usuario.Email)</dt>
+                        <dd class="col-sm-6">@Html.DisplayFor(model => model.Aluno.Usuario.Email)</dd>
 
-                <h3>Dados do Aluno</h3>
-                <dl class="row p-3 rounded shadow-sm">
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Aluno.Usuario.CPF)</dt>
+                        <dd class="col-sm-6">@Html.DisplayFor(model => model.Aluno.Usuario.CPF)</dd>
+                    </dl>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Aluno.Usuario.NomeCompleto)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Aluno.Usuario.NomeCompleto)</dd>
+                    <hr class="my-3" />
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Aluno.Usuario.Email)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Aluno.Usuario.Email)</dd>
+                    <dl class="row px-1">
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Turma.Nome)</dt>
+                        <dd class="col-sm-6">@Html.DisplayFor(model => model.Turma.Nome)</dd>
 
-                    @* <dt class="col-sm-3">CPF:</dt>
-        <dd class="col-sm-9">@Html.DisplayFor(model => model.Aluno.Usuario.CPF)</dd> *@
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Turma.Curso.Nome)</dt>
+                        <dd class="col-sm-6">@Html.DisplayFor(model => model.Turma.Curso.Nome)</dd>
 
-                </dl>
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Turma.DiaSemana)</dt>
+                        <dd class="col-sm-6">@Html.DisplayFor(model => model.Turma.DiaSemana)</dd>
 
-                <hr class="my-4" />
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Turma.Turno)</dt>
+                        <dd class="col-sm-6">@Html.DisplayFor(model => model.Turma.Turno)</dd>
+                    </dl>
+                    <hr class="my-3" />
+                    <dl class="row px-1">
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.DataMatricula)</dt>
+                        <dd class="col-sm-6">@Html.DisplayFor(model => model.DataMatricula)</dd>
 
-                <h3>Dados da Turma</h3>
-                <dl class="row  p-3 rounded shadow-sm">
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Conceito)</dt>
+                        <dd class="col-sm-6"> @Html.DisplayFor(model => model.Conceito)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Turma.Nome)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Turma.Nome)</dd>
+                        <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Status)</dt>
+                        <dd class="col-sm-6">
+                            @{
+                                // Definindo a classe do badge com base no Status
+                                string statusClass = Model.Status switch
+                                {
+                                    StatusMatricula.Ativa => "bg-primary",
+                                    StatusMatricula.Aprovado => "bg-success",
+                                    StatusMatricula.Cancelada => "bg-warnig",
+                                    StatusMatricula.Reprovado => "bg-danger",
+                                    _ => "bg-warning"
+                                };
+                            }
+                            <span class="badge @statusClass">
+                                @Html.DisplayFor(model => model.Status)
+                            </span>
+                        </dd>
+                    </dl>
+                </div>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Turma.Curso.Nome)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Turma.Curso.Nome)</dd>
+                <div class="d-flex justify-content-between">
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Turma.DiaSemana)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Turma.DiaSemana)</dd>
-
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Turma.Turno)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Turma.Turno)</dd>
-
-                </dl>
-
-                <hr class="my-4" />
-
-                <h3>Dados da Matrícula</h3>
-                <dl class="row  p-3 rounded shadow-sm">
-
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DataMatricula)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.DataMatricula)</dd>
-
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Conceito)</dt>
-                    <dd class="col-sm-9"> @Html.DisplayFor(model => model.Conceito)</dd>
-
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Status)</dt>
-                    <dd class="col-sm-9">
-                        @{
-                            // Definindo a classe do badge com base no Status
-                            string statusClass = Model.Status switch
-                            {
-                                StatusMatricula.Ativa => "bg-success",
-                                StatusMatricula.Cancelada => "bg-danger",
-                                StatusMatricula.Concluida => "bg-primary",
-                                _ => "bg-warning" // Outros status
-                            };
-                        }
-                        <span class="badge @statusClass">
-                            @Html.DisplayFor(model => model.Status)
-                        </span>
-                    </dd>
-                </dl>
-
-                <div class="d-flex justify-content-between mt-5">
-
-                    @if (User.IsInRole("Admin")){
-                    <a asp-action="Index" class="btn btn-secondary">Voltar</a>
-                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-danger">Editar</a>
-                    } else
+                    @if (User.IsInRole("Admin"))
                     {
-                        <a asp-controller="Alunos" asp-action="MinhasMatriculas" class="btn btn-secondary">Voltar</a>
+                        <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                        <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-danger">Editar</a>
+                    }
+                    else
+                    {
+                        <a href="javascript:history.back()" class="btn btn-secondary">Voltar</a>
                     }
                 </div>
 

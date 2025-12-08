@@ -1,5 +1,6 @@
 ﻿using EscolaMusica.Data;
 using EscolaMusica.Models;
+using EscolaMusica.Utils;
 using EscolaMusica.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -13,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace EscolaMusica.Controllers
 {
-    
+
     public class AlunosController : Controller
     {
         private readonly EscolaMusicaContext _context;
@@ -44,7 +45,7 @@ namespace EscolaMusica.Controllers
             }
 
             // 2. Encontrar o AlunoId correspondente ao UsuarioId
-            // Assumindo que o modelo Aluno tem uma FK chamada UsuarioId
+
             var aluno = await _context.Aluno
                 .FirstOrDefaultAsync(a => a.UsuarioId == userId);
 
@@ -122,6 +123,10 @@ namespace EscolaMusica.Controllers
             if (ModelState.IsValid)
             {
                 // 2. Mapear e Criar o Usuário IDENTITY (Usuario)
+
+                model.NomeCompleto = model.NomeCompleto.Trim().CapitalizarNome();
+                model.Email = model.Email.Trim();
+
                 var identityUser = new Usuario
                 {
                     UserName = model.Email, // Usando o email como username
@@ -192,10 +197,11 @@ namespace EscolaMusica.Controllers
                 UsuarioId = aluno.UsuarioId,
 
                 // Dados do Usuario
-                NomeCompleto = aluno.Usuario.NomeCompleto,
+                NomeCompleto = aluno.Usuario.NomeCompleto.CapitalizarNome(),
                 Email = aluno.Usuario.Email!,
                 CPF = aluno.Usuario.CPF,
                 Telefone = aluno.Usuario.Telefone,
+                DataNascimento = aluno.Usuario.DataNascimento
 
             };
 
@@ -214,9 +220,7 @@ namespace EscolaMusica.Controllers
                 try
                 {
                     // 1. Buscar as entidades existentes
-                    var aluno = await _context.Aluno
-                        .FindAsync(model.AlunoId);
-
+                    var aluno = await _context.Aluno.FindAsync(model.AlunoId);
                     var usuario = await _userManager.FindByIdAsync(model.UsuarioId);
 
                     if (aluno == null || usuario == null)
@@ -224,24 +228,50 @@ namespace EscolaMusica.Controllers
                         return NotFound();
                     }
 
-                    // 2. Mapear e Atualizar dados do USUARIO (Identity)
+                    // Verifica se o CPF foi alterado
+                    if (usuario.CPF != model.CPF)
+                    {
+                        // Se foi alterado, verifica se o novo CPF já pertence a OUTRO usuário.
+                        var userWithSameCpf = await _userManager.Users
+                            .FirstOrDefaultAsync(u => u.CPF == model.CPF && u.Id != usuario.Id);
+
+                        if (userWithSameCpf != null)
+                        {
+                            // CPF já está em uso por outro usuário.
+                            ModelState.AddModelError("CPF", "Já existe um usuário cadastrado com este CPF.");
+                            TempData["Erro"] = "O CPF inserido já está em uso por outro usuário";
+
+                            return View(model);
+                        }
+                    }
+
+                    model.NomeCompleto = model.NomeCompleto.Trim().CapitalizarNome();
+                    model.Email = model.Email.Trim();
+
+                    // 3. Mapear e Atualizar dados do USUARIO (Identity)
                     usuario.NomeCompleto = model.NomeCompleto;
                     usuario.Email = model.Email;
-                    usuario.UserName = model.Email; // Sempre bom manter o UserName e Email sincronizados
-                    usuario.CPF = model.CPF;
+                    usuario.UserName = model.Email; 
+                    usuario.CPF = model.CPF; 
                     usuario.Telefone = model.Telefone;
 
                     var userResult = await _userManager.UpdateAsync(usuario);
 
                     if (!userResult.Succeeded)
                     {
-                        // Lidar com erros do Identity (ex: email duplicado)
-                        ModelState.AddModelError("", "Erro ao salvar dados do usuário Identity.");
+                        // Lidar com erros do Identity (ex: email duplicado, formato inválido)
+                        foreach (var error in userResult.Errors)
+                        {
+                            ModelState.AddModelError(string.Empty, error.Description);
+                        }
+                        TempData["Erro"] = $"Erro ao salvar dados do aluno";
                         return View(model);
                     }
 
+                    // 4. Atualizar dados da entidade Aluno (se houver campos específicos aqui)
                     _context.Update(aluno);
                     await _context.SaveChangesAsync();
+                    TempData["Sucesso"] = $"Dados do aluno editados com sucesso";
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -252,9 +282,9 @@ namespace EscolaMusica.Controllers
                     }
                     throw;
                 }
+
                 return RedirectToAction(nameof(Index));
             }
-
             return View(model);
         }
 
@@ -307,15 +337,15 @@ namespace EscolaMusica.Controllers
         public async Task<IActionResult> MeuPerfil()
         {
             // 1. Obter o ID do usuário logado
-            var userId = _userManager.GetUserId(User);
+            var usuarioId = _userManager.GetUserId(User);
 
             // 2. Buscar o ApplicationUser e o modelo de extensão (Aluno)
-            var user = await _userManager.FindByIdAsync(userId);
-            var aluno = await _context.Aluno.FirstOrDefaultAsync(a => a.UsuarioId == userId);
+            var usuario = await _userManager.FindByIdAsync(usuarioId);
+            var aluno = await _context.Aluno.FirstOrDefaultAsync(a => a.UsuarioId == usuarioId);
 
-            if (user == null)
+            if (usuario == null)
             {
-                return NotFound($"Não foi possível carregar o usuário com ID '{userId}'.");
+                return NotFound($"Não foi possível carregar o usuário com ID '{usuarioId}'.");
             }
 
             // 3. Mapear dados para o ViewModel
@@ -345,20 +375,38 @@ namespace EscolaMusica.Controllers
             }
 
             // 1. Buscar o ApplicationUser e o modelo de extensão
-            var user = await _userManager.FindByIdAsync(model.UsuarioId);
+            var usuario = await _userManager.FindByIdAsync(model.UsuarioId);
             var aluno = await _context.Aluno.FirstOrDefaultAsync(a => a.UsuarioId == model.UsuarioId);
 
-            if (user == null)
+            if (usuario == null)
             {
                 return NotFound();
             }
 
+            // Verifica se o CPF foi alterado
+            if (usuario.CPF != model.CPF)
+            {
+                // Se foi alterado, verifica se o novo CPF já pertence a OUTRO usuário.
+                var userWithSameCpf = await _userManager.Users
+                    .FirstOrDefaultAsync(u => u.CPF == model.CPF && u.Id != usuario.Id);
+
+                if (userWithSameCpf != null)
+                {
+                    // CPF já está em uso por outro usuário.
+                    ModelState.AddModelError("CPF", "Já existe um usuário cadastrado com este CPF.");
+                    TempData["Erro"] = "O CPF inserido já está em uso por outro usuário";
+
+                    return View(model);
+                }
+            }
+            model.NomeCompleto = model.NomeCompleto.Trim().CapitalizarNome();
+            model.Email = model.Email.Trim();
             // 2. Atualizar dados do ApplicationUser
-            user.NomeCompleto = model.NomeCompleto;
-            user.CPF = model.CPF;
-            user.Email = model.Email;
-            user.Telefone = model.Telefone;
-            user.UserName = model.Email; // Geralmente, o UserName é o Email
+            usuario.NomeCompleto = model.NomeCompleto;
+            usuario.CPF = model.CPF;
+            usuario.Email = model.Email;
+            usuario.Telefone = model.Telefone;
+            usuario.UserName = model.Email; // Geralmente, o UserName é o Email
 
             // 3. Atualizar dados da extensão Aluno (se aplicável)
             if (aluno != null)
@@ -368,16 +416,20 @@ namespace EscolaMusica.Controllers
             }
 
             // 4. Salvar mudanças no Identity e no DbContext
-            var result = await _userManager.UpdateAsync(user);
+            var result = await _userManager.UpdateAsync(usuario);
             await _context.SaveChangesAsync();
 
             if (result.Succeeded)
             {
                 TempData["Sucesso"] = "Seu perfil foi atualizado com sucesso!";
                 // Atualizar o nome na sessão para refletir o novo nome imediatamente
-                await _userManager.UpdateNormalizedUserNameAsync(user);
+                await _userManager.UpdateNormalizedUserNameAsync(usuario);
 
                 return RedirectToAction(nameof(MeuPerfil));
+            } else
+            {
+
+                TempData["Erro"] = "Erro ao atualizar seus dados";
             }
 
             // Se falhar (ex: email já em uso), adicione erros e retorne a View
@@ -443,6 +495,10 @@ namespace EscolaMusica.Controllers
             var userId = _userManager.GetUserId(User);
             var aluno = await _context.Aluno.FirstOrDefaultAsync(a => a.UsuarioId == userId);
 
+            var curso = await _context.Turma
+                .Include(t => t.Curso)
+                .FirstOrDefaultAsync(t => t.Id == TurmaId);
+
             // Verificação de nulidade (segurança)
             if (aluno == null || TurmaId == 0)
             {
@@ -454,10 +510,25 @@ namespace EscolaMusica.Controllers
             bool jaMatriculado = await _context.Matricula
                 .AnyAsync(m => m.AlunoId == aluno.Id && m.TurmaId == TurmaId && m.Status == StatusMatricula.Ativa);
 
-            if (jaMatriculado)
+            bool jaMatriculadoCurso = await _context.Matricula
+                .Include(m => m.Turma)
+                .ThenInclude(t => t.Curso)
+                .AnyAsync(m => m.AlunoId == aluno.Id &&
+                               m.Turma.CursoId == curso.CursoId &&
+                               m.Status == StatusMatricula.Ativa);
+
+            if (jaMatriculado || jaMatriculadoCurso)
             {
-                TempData["Erro"] = "Sua matrícula nesta turma já foi confirmada anteriormente.";
-                return RedirectToAction(nameof(MinhasMatriculas));
+                if (jaMatriculado) { 
+                
+                    TempData["Erro"] = "Sua matrícula nesta turma já foi confirmada anteriormente.";
+                
+                } else
+                {
+                    TempData["Erro"] = "Sua matrícula neste curso já foi confirmado anteriormente.";
+                }
+
+                return RedirectToAction("Index", "Turmas");
             }
 
             // 2. Criação da Matrícula
@@ -561,8 +632,41 @@ namespace EscolaMusica.Controllers
             // Redireciona para a página de detalhes do perfil ou para a lista de turmas
             return RedirectToAction("MinhasMatriculas", "Alunos");
         }
+
+
+
+        [HttpGet]
+        [Authorize(Roles = "Admin")]
+
+        public async Task<IActionResult> AlunoMatriculasRealizadas(int id)
+        {
+            // 1. Opcional: Verificar se o ID do Aluno existe
+            var aluno = await _context.Aluno
+                .Include(a => a.Usuario)
+                .FirstOrDefaultAsync(a => a.Id == id);
+
+            if (aluno == null)
+            {
+                return NotFound();
+            }
+
+            // 2. Buscar as matrículas do aluno, incluindo os detalhes da Turma e Curso
+            var matriculas = await _context.Matricula
+                .Include(m => m.Turma)
+                    .ThenInclude(t => t.Curso) // Detalhes do Curso
+                .Include(m => m.Turma!.Professor)
+                    .ThenInclude(p => p.Usuario) // Detalhes do Professor
+                .Where(m => m.AlunoId == id)
+                .OrderByDescending(m => m.DataMatricula)
+                .ToListAsync();
+
+            // Neste exemplo, passaremos a lista de matrículas e usaremos o Aluno via ViewBag/ViewData.
+            ViewData["NomeAluno"] = aluno.Usuario!.NomeCompleto;
+            ViewData["alunoId"] = aluno.Id;
+
+            return View(matriculas);
+        }
+
     }
-
-
 }
 

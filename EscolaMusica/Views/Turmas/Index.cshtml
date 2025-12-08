@@ -1,4 +1,4 @@
-﻿@model IEnumerable<EscolaMusica.Models.Turma>
+﻿@model IEnumerable<EscolaMusica.ViewModels.TurmaListagemViewModel>
 
 @{
     ViewData["Title"] = "Turmas";
@@ -37,7 +37,7 @@
             }
             <!-- TABELA DE ALUNOS ------------------------------------------------------->
             <div class="table-responsive shadow-sm">
-                <table class="table table-dark table-striped table-hover align-middle text-white">
+                <table class="table table-dark table-striped table-hover align-middle text-white text-center">
                     <thead>
                         <tr>
                             <th>
@@ -56,13 +56,16 @@
                                 @Html.DisplayNameFor(model => model.StatusTurma)
                             </th>
                             <th>
-                                @Html.DisplayNameFor(model => model.Curso)
+                                @Html.DisplayNameFor(model => model.SalaNome)
                             </th>
                             <th>
-                                @Html.DisplayNameFor(model => model.Sala)
+                                @Html.DisplayNameFor(model => model.Valor)
                             </th>
                             <th>
-                                @Html.DisplayNameFor(model => model.Professor)
+                                @Html.DisplayNameFor(model => model.ProfessorNome)
+                            </th>
+                            <th>
+                                @Html.DisplayNameFor(model => model.AlunosAtivos)
                             </th>
                             <th>
                                 Ações
@@ -73,6 +76,7 @@
 
                         @foreach (var item in Model)
                         {
+
                             bool estaInscrito = turmasInscritas.Contains(item.Id);
 
 
@@ -90,19 +94,43 @@
                                     @Html.DisplayFor(modelItem => item.Turno)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.StatusTurma)
+                                    @{
+                                        string statusClass = item.StatusTurma switch
+                                        {
+                                            StatusTurma.Ativa => "bg-success",
+                                            StatusTurma.Cancelada => "bg-danger",
+                                            StatusTurma.Concluida => "bg-primary",
+                                            StatusTurma.Inativa => "bg-warning",
+                                            _ => "bg-dark"
+                                        };
+                                    }
+                                    <span class="badge @statusClass">
+                                        @Html.DisplayFor(modelItem => item.StatusTurma)
+                                    </span>
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Curso.Nome)
+                                    @Html.DisplayFor(modelItem => item.SalaNome)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Sala.Nome)
+                                    @Html.DisplayFor(modelItem => item.Valor)
                                 </td>
                                 <td>
-                                    @Html.DisplayFor(modelItem => item.Professor.Especialidade)
+                                    @Html.DisplayFor(modelItem => item.ProfessorNome)
                                 </td>
                                 <td>
-                                    <div class="d-flex gap-2">
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <a class="text-danger fw-bold" asp-action="AlunosMatriculados" asp-controller="Turmas" asp-route-id="@item.Id">@Html.DisplayFor(modelItem => item.AlunosAtivos) </a>
+                                    }
+                                    else
+                                    {
+                                        @Html.DisplayFor(modelItem => item.AlunosAtivos)
+                                    }
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2 justify-content-center">
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Detalhes</a>
+
                                         @if (User.IsInRole("Aluno"))
                                         {
                                             if (estaInscrito)
@@ -120,8 +148,7 @@
                                             }
                                         }
 
-                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Detalhes</a>
-                                        
+
                                         @if (User.IsInRole("Admin"))
                                         {
                                             <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-dark">Editar</a>

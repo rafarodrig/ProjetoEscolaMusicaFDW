@@ -3,38 +3,36 @@
 @{
     ViewData["Title"] = "Confirmar Cancelamento de Matrícula";
 }
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5 w-100">
-        <div class="container hero-content">
-
-            <div class="form-box shadow-lg">
-                <div class="form-header mb-4">
-                    <h1 class="text-center text-uppercase text-danger">@ViewData["Title"]</h1>
-                    @* <p class="text-center text-white-50"><strong>Atenção:</strong> Esta ação é irreversível. Tem certeza de que deseja cancelar sua matrícula?</p> *@
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center flex-column ">
+            <div class="form-box m-auto col-lg-6 ">
+                <div class="form-header mb-5">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
                 </div>
-                <div class="alert alert-dark" role="alert">
+                <div class="alert alert-dark mb-3" role="alert">
                     <strong>Atenção:</strong> Esta ação é irreversível. Tem certeza de que deseja cancelar sua matrícula?
                 </div>
 
-                <div class=" shadow-sm p-4 mb-4">
-                    <dl class="row mb-0">
-                        <dt class="col-sm-4 fw-bold">Turma:</dt>
-                        <dd class="col-sm-8">@Model.Turma.Nome</dd>
+             
+                    <dl class="row px-1">
+                        <dt class="col-sm-6 ">Turma:</dt>
+                        <dd class="col-sm-6">@Model.Turma.Nome</dd>
 
-                        <dt class="col-sm-4 fw-bold">Curso:</dt>
-                        <dd class="col-sm-8">@Model.Turma.Curso.Nome</dd>
+                        <dt class="col-sm-6 ">Curso:</dt>
+                        <dd class="col-sm-6">@Model.Turma.Curso.Nome</dd>
 
-                        <dt class="col-sm-4 fw-bold">Status Atual:</dt>
-                        <dd class="col-sm-8">
+                        <dt class="col-sm-6 ">Status Atual:</dt>
+                        <dd class="col-sm-6">
                             <span class="badge bg-success">@Model.Status</span>
                         </dd>
                     </dl>
-                </div>
+               
 
                 <form asp-controller="Alunos" asp-action="ConfirmarCancelamento">
                     <input type="hidden" name="matriculaId" value="@Model.Id" />
 
-                    <div class="d-flex justify-content-between">
+                    <div class="d-flex justify-content-between mt-5">
                         <a asp-action="MinhasMatriculas" class="btn btn-secondary">
                             Voltar
                         </a>

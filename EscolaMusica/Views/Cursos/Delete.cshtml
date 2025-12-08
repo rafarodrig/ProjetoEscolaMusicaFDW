@@ -4,36 +4,33 @@
     ViewData["Title"] = "Excluir Curso";
 }
 
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5 w-100">
-        <div class="container hero-content">
-
-            <div class="form-box shadow-lg">
-                <div class="form-header mb-4">
-                    <h1 class="text-center text-uppercase text-danger">@ViewData["Title"]</h1>
-                    <p class="text-center text-white-50">Tem certeza que deseja excluir este curso?</p>
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center flex-column ">
+            <div class="form-box m-auto col-lg-8 col-xl-6 ">
+                <div class="form-header mb-5">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
+                    <p class="text-center text-white-50 fs-5">Tem certeza que deseja excluir este curso?</p>
                 </div>
-                <dl class="row">
+                <dl class="row px-1">
+                    <dt class="col-sm-6 ">@Html.DisplayNameFor(m => m.Nome)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(m => m.Nome)</dd>
+                 
+                    <dt class="col-sm-6 ">@Html.DisplayNameFor(m => m.Descricao)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(m => m.Descricao)</dd>
+                 
+                    <dt class="col-sm-6 ">@Html.DisplayNameFor(m => m.CargaHoraria)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(m => m.CargaHoraria)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nome)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Nome)</dd>
-
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Descricao)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Descricao)</dd>
-
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CargaHoraria)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.CargaHoraria)</dd>
-
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Valor)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Valor)</dd>
-
+                    <dt class="col-sm-6 ">@Html.DisplayNameFor(m => m.Valor)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(m => m.Valor)</dd>
                 </dl>
-                <form asp-action="Delete" class="mt-4">
+                <form asp-action="Delete" class="mt-5">
                     <input type="hidden" asp-for="Id" />
 
                     <div class="d-flex justify-content-between">
-                        <a asp-action="Index" class="btn btn-secondary px-4">Voltar</a>
-                        <button type="submit" class="btn btn-danger px-4">Excluir</button>
+                        <a asp-action="Index" class="btn btn-secondary ">Voltar</a>
+                        <button type="submit" class="btn btn-danger ">Excluir</button>
                     </div>
                 </form>
 

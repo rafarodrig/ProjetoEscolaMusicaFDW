@@ -1,5 +1,6 @@
 ﻿using EscolaMusica.Data;
 using EscolaMusica.Models;
+using EscolaMusica.Utils;
 using EscolaMusica.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -71,6 +72,12 @@ namespace EscolaMusica.Controllers
             // 1. Validação do ViewModel (Client-Side e Server-Side)
             if (ModelState.IsValid)
             {
+
+                model.NomeCompleto = model.NomeCompleto.Trim().CapitalizarNome();
+                model.Email = model.Email.Trim();
+                model.Especialidade = model.Especialidade.Trim().CapitalizarPrimeiraLetra();
+
+
                 // 2. Mapear e Criar o Usuário IDENTITY (Usuario)
                 var identityUser = new Usuario
                 {
@@ -105,12 +112,14 @@ namespace EscolaMusica.Controllers
                     await _context.SaveChangesAsync(); // Salva a entidade Professor no DB
 
                     // 5. Sucesso: Redirecionar
+                    TempData["Sucesso"] = "Professor criado com sucesso!";
                     return RedirectToAction(nameof(Index)); // Redireciona para a lista de professores
                 }
 
                 // 6. Falha na Criação do Usuário (ex: Email já cadastrado)
                 foreach (var error in userResult.Errors)
                 {
+                    TempData["Erro"] = "Erro ao criar professor";
                     ModelState.AddModelError(string.Empty, error.Description);
                 }
             }
@@ -179,8 +188,30 @@ namespace EscolaMusica.Controllers
 
                     if (professor == null || usuario == null)
                     {
+                        TempData["Erro"] = "Professor ou usuário não encontrado.";
                         return NotFound();
                     }
+
+                    // Verifica se o CPF foi alterado
+                    if (usuario.CPF != model.CPF)
+                    {
+                        // Se foi alterado, verifica se o novo CPF já pertence a OUTRO usuário.
+                        var userWithSameCpf = await _userManager.Users
+                            .FirstOrDefaultAsync(u => u.CPF == model.CPF && u.Id != usuario.Id);
+
+                        if (userWithSameCpf != null)
+                        {
+                            // CPF já está em uso por outro usuário.
+                            ModelState.AddModelError("CPF", "Já existe um usuário cadastrado com este CPF.");
+                            TempData["Erro"] = "O CPF inserido já está em uso por outro usuário";
+
+                            return View(model);
+                        }
+                    }
+
+                    model.NomeCompleto = model.NomeCompleto.Trim().CapitalizarNome();
+                    model.Email = model.Email.Trim();
+                    model.Especialidade = model.Especialidade.Trim().CapitalizarPrimeiraLetra();
 
                     // 2. Mapear e Atualizar dados do USUARIO (Identity)
                     usuario.NomeCompleto = model.NomeCompleto;
@@ -194,9 +225,13 @@ namespace EscolaMusica.Controllers
                     if (!userResult.Succeeded)
                     {
                         // Lidar com erros do Identity (ex: email duplicado)
+
+                        TempData["Erro"] = "Erro ao atualizar dados do usuário Identity.";
+
                         ModelState.AddModelError("", "Erro ao salvar dados do usuário Identity.");
                         return View(model);
                     }
+
 
                     // 3. Mapear e Atualizar dados do PROFESSOR (Entidade)
                     professor.Especialidade = model.Especialidade;
@@ -215,6 +250,7 @@ namespace EscolaMusica.Controllers
                     }
                     throw;
                 }
+                TempData["Sucesso"] = "Professor atualizado com sucesso!";
                 return RedirectToAction(nameof(Index));
             }
 
@@ -235,6 +271,7 @@ namespace EscolaMusica.Controllers
                 .FirstOrDefaultAsync(m => m.Id == id);
             if (professor == null)
             {
+                TempData["Erro"] = "Professor ou usuário não encontrado.";
                 return NotFound();
             }
 
@@ -267,16 +304,17 @@ namespace EscolaMusica.Controllers
         public async Task<IActionResult> MeuPerfil()
         {
             // 1. Obter o ID do usuário logado
-            var userId = _userManager.GetUserId(User);
+            var usuarioId = _userManager.GetUserId(User);
 
             // 2. Buscar o ApplicationUser e o modelo de extensão (Aluno)
-            var user = await _userManager.FindByIdAsync(userId);
-            var professor = await _context.Professor.FirstOrDefaultAsync(a => a.UsuarioId == userId);
+            var usuario = await _userManager.FindByIdAsync(usuarioId);
+            var professor = await _context.Professor.FirstOrDefaultAsync(a => a.UsuarioId == usuarioId);
 
-            if (user == null)
+            if (usuario == null)
             {
-                return NotFound($"Não foi possível carregar o usuário com ID '{userId}'.");
+                return NotFound($"Não foi possível carregar o usuário com ID '{usuarioId}'.");
             }
+
 
             // 3. Mapear dados para o ViewModel
             var model = new ProfessorPerfilViewModel
@@ -308,20 +346,40 @@ namespace EscolaMusica.Controllers
             }
 
             // 1. Buscar o ApplicationUser e o modelo de extensão
-            var user = await _userManager.FindByIdAsync(model.UsuarioId);
+            var usuario = await _userManager.FindByIdAsync(model.UsuarioId);
             var professor = await _context.Professor.FirstOrDefaultAsync(a => a.UsuarioId == model.UsuarioId);
 
-            if (user == null)
+            if (usuario == null)
             {
                 return NotFound();
             }
 
-            // 2. Atualizar dados do ApplicationUser
-            user.NomeCompleto = model.NomeCompleto;
-            user.CPF = model.CPF;
-            user.Email = model.Email;
-            user.Telefone = model.Telefone;
-            user.UserName = model.Email;
+            // Verifica se o CPF foi alterado
+            if (usuario.CPF != model.CPF)
+            {
+                // Se foi alterado, verifica se o novo CPF já pertence a OUTRO usuário.
+                var userWithSameCpf = await _userManager.Users
+                    .FirstOrDefaultAsync(u => u.CPF == model.CPF && u.Id != usuario.Id);
+
+                if (userWithSameCpf != null)
+                {
+                    // CPF já está em uso por outro usuário.
+                    ModelState.AddModelError("CPF", "Já existe um usuário cadastrado com este CPF.");
+                    TempData["Erro"] = "O CPF inserido já está em uso por outro usuário";
+
+                    return View(model);
+                }
+            }
+
+            model.NomeCompleto = model.NomeCompleto.Trim().CapitalizarNome();
+            model.Email = model.Email.Trim();
+            model.Especialidade = model.Especialidade.Trim().CapitalizarPrimeiraLetra();
+            // 2. Atualizar dados do USUARIO (Identity)
+            usuario.NomeCompleto = model.NomeCompleto;
+            usuario.CPF = model.CPF;
+            usuario.Email = model.Email;
+            usuario.Telefone = model.Telefone;
+            usuario.UserName = model.Email;
 
             // 3. Mapear e Atualizar dados do PROFESSOR (Entidade)
             professor.Especialidade = model.Especialidade;
@@ -337,14 +395,14 @@ namespace EscolaMusica.Controllers
             }
 
             // 4. Salvar mudanças no Identity e no DbContext
-            var result = await _userManager.UpdateAsync(user);
+            var result = await _userManager.UpdateAsync(usuario);
             await _context.SaveChangesAsync();
 
             if (result.Succeeded)
             {
                 TempData["Sucesso"] = "Seu perfil foi atualizado com sucesso!";
                 // Atualizar o nome na sessão para refletir o novo nome imediatamente
-                await _userManager.UpdateNormalizedUserNameAsync(user);
+                await _userManager.UpdateNormalizedUserNameAsync(usuario);
 
                 return RedirectToAction(nameof(MeuPerfil));
             }
@@ -376,22 +434,43 @@ namespace EscolaMusica.Controllers
             }
 
             // 3. Buscar todas as Turmas associadas a este ProfessorId
-            var turmas = await _context.Turma
-                .Include(t => t.Curso) // Incluir o curso para exibir o nome
-                .Where(t => t.ProfessorId == professor.Id)
-                .OrderByDescending(t => t.DataInicio) // Ordenar pela mais recente
-                .ToListAsync();
+            //var turmas = await _context.Turma
+            //    .Include(t => t.Curso) // Incluir o curso para exibir o nome
+            //    .Where(t => t.ProfessorId == professor.Id)
+            //    .OrderByDescending(t => t.DataInicio) // Ordenar pela mais recente
+            //    .ToListAsync();
 
-            // 4. Se estiver usando ViewModel, mapeie os dados aqui.
-            // Se não, passe a lista de Turmas diretamente:
-            return View(turmas);
+                var turmasListagem = await _context.Turma
+            .Include(t => t.Curso)
+            .Where(t => t.ProfessorId == professor.Id)
+            .Select(t => new TurmaListagemViewModel
+            {
+                Id = t.Id,
+                Nome = t.Nome,
+                Valor = t.Curso.Valor,
+                DataInicio = t.DataInicio,
+                DataFim = t.DataFim,
+                StatusTurma = t.StatusTurma,
+                DiaSemana = t.DiaSemana,
+                Turno = t.Turno,
+                ProfessorNome = t.Professor!.Usuario!.NomeCompleto,
+                SalaNome = t.Sala!.Nome,
+
+                // 🚨 CÁLCULO DA QUANTIDADE DE ALUNOS ATIVOS (Matrículas Ativas) 🚨
+                AlunosAtivos = t.Matriculas.Count(m => m.Status == StatusMatricula.Ativa)
+
+            })
+            .OrderByDescending(t => t.DataInicio)
+            .ToListAsync();
+
+            return View(turmasListagem);
         }
 
 
 
         [HttpPost]
         [Authorize(Roles = "Professor,Admin")]
-        [ValidateAntiForgeryToken] 
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> AtualizarConceito(int matriculaId, Conceito conceito)
         {
 
@@ -431,8 +510,8 @@ namespace EscolaMusica.Controllers
             }
 
             // Redireciona para a mesma página (MinhasTurmas) ou detalhes da turma
-            return RedirectToAction("Details", "Turmas", new { id = matricula.TurmaId }); 
+            return RedirectToAction("Details", "Turmas", new { id = matricula.TurmaId });
         }
     }
 
-    }
+}

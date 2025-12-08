@@ -1,0 +1,93 @@
+﻿@model EscolaMusica.Models.Turma
+
+@{
+    ViewData["Title"] = "Alunos Matriculados";
+}
+
+<div class="hero-bg bg-board d-flex align-items-center">
+    <div class="backdrop-filter p-5">
+        <div class="container hero-content my-5 ">
+
+            <div class="text-uppercase mb-5">
+                <h1>
+                    <span class="linha-maior">@ViewData["Title"]</span>
+                </h1>
+                <h2>
+                    <span class="fs-1">@Model.Nome - @Model.Curso.Nome - @Model.Turno</span>
+                </h2>
+            </div>
+            <a href="javascript:history.back()" class="btn btn-secondary">Voltar</a>
+            @if (User.IsInRole("Admin") || User.IsInRole("Professor"))
+            {
+                <div class="bg-dark p-3 mt-4" style="border-radius:12px">
+
+
+                    @if (Model.Matriculas == null || !Model.Matriculas.Any())
+                    {
+                        <p class="m-4 fw-semibold">Nenhum aluno está matriculado nesta turma atualmente.</p>
+                    }
+                    else
+                    {
+                        <div class="table-responsive shadow-sm">
+                            <table class="table table-dark table-striped table-hover align-middle text-white text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Nome do Aluno</th>
+                                        <th>Email</th>
+                                        <th>Status da Matrícula</th>
+                                        <th>Data da Matrícula</th>
+                                        <th>Conceito</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var matricula in Model.Matriculas.OrderBy(m => m.Aluno.Usuario.NomeCompleto))
+                                    {
+                                        if (User.IsInRole("Professor") && matricula.Status == StatusMatricula.Cancelada)
+                                        {
+                                            continue;
+                                        }
+                                        <tr>
+                                            <td>@matricula.Aluno.Usuario.NomeCompleto</td>
+                                            <td>@matricula.Aluno.Usuario.Email</td>
+                                            <td>
+                                                @{
+                                                    // Lógica de classe para o badge
+                                                    string badgeClass = matricula.Status == StatusMatricula.Ativa ? "bg-success" :
+                                                    (matricula.Status == StatusMatricula.Cancelada ? "bg-danger" : "bg-warning");
+                                                }
+                                                <span class="badge @badgeClass">
+                                                    @Html.DisplayFor(m => matricula.Status)
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @matricula.DataMatricula.ToShortDateString()
+                                            </td>
+
+                                            <td colspan="2">
+
+                                                <form asp-controller="Professores" asp-action="AtualizarConceito" method="post" class="d-flex align-items-center gap-2">
+
+                                                    <input type="hidden" name="matriculaId" value="@matricula.Id" />
+
+                                                    <div style="min-width: 150px;">
+                                                        <select name="conceito" class="form-control form-control-sm"
+                                                                asp-for="@matricula.Conceito"
+                                                                asp-items="Html.GetEnumSelectList<Conceito>()">
+                                                        </select>
+                                                    </div>
+
+                                                    <button type="submit" class="btn btn-sm btn-danger">Salvar</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

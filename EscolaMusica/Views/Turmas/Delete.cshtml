@@ -4,40 +4,68 @@
     ViewData["Title"] = "Excluir Turma";
 }
 
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5 w-100">
-        <div class="container hero-content">
-
-            <div class="form-box shadow-lg">
-                <div class="form-header mb-4">
-                    <h1 class="text-center text-uppercase text-danger">@ViewData["Title"]</h1>
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center  ">
+            <div class="form-box m-auto col-lg-8 col-xl-6 ">
+                <div class="form-header">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
                     <p class="text-center text-white-50">Tem certeza que deseja excluir esta turma?</p>
                 </div>
 
-                <dl class="row">
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nome)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Nome)</dd>
+                <dl class="row px-2">
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Nome)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Nome)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DataInicio)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.DataInicio)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Curso)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Curso!.Nome)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DataFim)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.DataFim)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.StatusTurma)</dt>
+                    <dd class="col-sm-6">
+                        @{
+                            string statusClass = Model.StatusTurma switch
+                            {
+                                StatusTurma.Ativa => "bg-success",
+                                StatusTurma.Cancelada => "bg-danger",
+                                StatusTurma.Concluida => "bg-primary",
+                                StatusTurma.Inativa => "bg-warning",
+                                _ => "bg-dark"
+                            };
+                        }
+                        <span class="badge @statusClass">
+                            @Html.DisplayFor(model => model.StatusTurma)
+                        </span>
+                    </dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Professor)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Professor!.Usuario!.NomeCompleto)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Turno)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Turno)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Curso!.Valor)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Curso!.Valor)</dd>
+                </dl>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DiaSemana)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.DiaSemana)</dd>
+                <hr class="my-3" />
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Curso)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Curso.Nome)</dd>
+                <dl class="row px-2">
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.DiaSemana)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.DiaSemana)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Sala)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Sala.Nome)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Turno)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Turno)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Professor)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Professor.Usuario.NomeCompleto)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.DataInicio)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.DataInicio)</dd>
+
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.DataFim)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.DataFim)</dd>
+
+                </dl>
+                <hr class="my-3" />
+                <dl class="row px-2">
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Sala)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Sala!.Nome)</dd>
+
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Sala!.Localizacao)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Sala!.Localizacao)</dd>
                 </dl>
 
                 <form asp-action="Delete" class="mt-4">

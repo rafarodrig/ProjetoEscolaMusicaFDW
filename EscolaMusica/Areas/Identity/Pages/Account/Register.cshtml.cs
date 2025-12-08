@@ -2,6 +2,18 @@
 // The .NET Foundation licenses this file to you under the MIT license.
 #nullable disable
 
+using EscolaMusica.Data;
+using EscolaMusica.Models;
+using EscolaMusica.Utils;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -10,16 +22,6 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Threading;
 using System.Threading.Tasks;
-using EscolaMusica.Data;
-using EscolaMusica.Models;
-using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.WebUtilities;
-using Microsoft.Extensions.Logging;
 
 namespace EscolaMusica.Areas.Identity.Pages.Account
 {
@@ -143,11 +145,23 @@ namespace EscolaMusica.Areas.Identity.Pages.Account
             ExternalLogins = (await _signInManager.GetExternalAuthenticationSchemesAsync()).ToList();
             if (ModelState.IsValid)
             {
+
+                // 1. Verificar unicidade do CPF
+                var userWithSameCpf = await _userManager.Users
+                                                        .FirstOrDefaultAsync(u => u.CPF == Input.CPF);
+
+                if (userWithSameCpf != null)
+                {
+                    // Se encontrar um usuário com o mesmo CPF, adiciona um erro e retorna a página.
+                    ModelState.AddModelError("Input.CPF", "Já existe um usuário cadastrado com este CPF.");
+                    return Page();
+                }
+
                 var user = new Usuario
                 {
                     UserName = Input.Email, // Usando o email como username
                     Email = Input.Email,
-                    NomeCompleto = Input.NomeCompleto,
+                    NomeCompleto = Input.NomeCompleto.CapitalizarNome(),
                     CPF = Input.CPF,
                     Telefone = Input.Telefone,
                     DataNascimento = Input.DataNascimento,

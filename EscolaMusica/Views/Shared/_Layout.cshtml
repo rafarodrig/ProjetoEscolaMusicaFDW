@@ -6,18 +6,17 @@
     <title>@ViewData["Title"] - EscolaDeMusica</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/EscolaDeMusica.styles.css" asp-append-version="true" />
+    @* <link rel="stylesheet" href="~/EscolaDeMusica.styles.css" asp-append-version="true" /> *@
     @RenderSection("Styles", required: false)
 </head>
 <body class="d-flex flex-column min-vh-100">
     <header>
-
         <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
             <div class="container">
 
                 <!-- LOGO -->
-                <a class="navbar-brand fw-bold" href="/">
-                    🎵 Escola de Música
+                <a class="navbar-brand font-trump fs-4" href="/">
+                    Escola de Música
                 </a>
 
                 <!-- BOTÃO DO MENU RESPONSIVO -->
@@ -55,7 +54,7 @@
                             </li>
                         }
 
-                        @if (User.IsInRole("Admin") || User.IsInRole("Aluno") )
+                        @if (User.IsInRole("Admin") || User.IsInRole("Aluno"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Turmas" asp-action="Index">Turmas</a>
@@ -71,7 +70,7 @@
                             </li>
                         }
 
-                        @if (User.IsInRole("Aluno") || User.IsInRole("Professor") || User.IsInRole("Professor"))
+                        @if (User.IsInRole("Aluno") || User.IsInRole("Professor") || User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
                                 <a class="nav-link" asp-controller="Salas" asp-action="Index">Salas</a>
@@ -112,11 +111,11 @@
                             </li>
                         }
                     </ul>
-                        <partial name="_LoginPartial" />
-                    </div>
-
+                    <partial name="_LoginPartial" />
                 </div>
-            
+
+            </div>
+
         </nav>
     </header>
 
@@ -148,45 +147,48 @@
         </main>
     </div>
     <!-- PAGE FOOTER ----------------------------------------------------------------------------------->
-    <footer class="mt-auto bg-dark text-light py-4">
-        <div class="container">
-            <div class="row">
+    <footer class="mt-auto bg-dark py-4">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+            <div class="container">
+                <div class="row">
 
-                <!-- Coluna 1 -->
-                <div class="col-md-4 mb-3">
-                    <h5 class="fw-bold">Escola de Música</h5>
-                    <p class="small mb-0">
-                        Sistema de gestão de matrículas, turmas e ensalamento.
-                    </p>
+                    <!-- Coluna 1 -->
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold fs-3">Escola de Música</h5>
+                        <p class="small mb-0">
+                            Sistema de gestão de matrículas, turmas e ensalamento.
+                        </p>
+                    </div>
+
+                    <!-- Coluna 2 -->
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold fs-3">Navegação</h5>
+                        <ul class="list-unstyled small">
+                            <li><a href="/" class="">Home</a></li>
+                            <li><a asp-controller="Cursos" asp-action="Index" class="">Cursos</a></li>
+                            <li><a asp-controller="Turmas" asp-action="Index" class="">Turmas</a></li>
+                            <li><a asp-controller="Matriculas" asp-action="Index" class="">Matrículas</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Coluna 3 -->
+                    <div class="col-md-4 mb-3">
+                        <h5 class="fw-bold fs-3">Contato</h5>
+                        <p class="small mb-1">📍 Unidade Senac</p>
+                        <p class="small mb-1">📞 (51) 99999-9999</p>
+                        <p class="small mb-0">✉️ contato@escolamusica.com</p>
+                    </div>
+
                 </div>
 
-                <!-- Coluna 2 -->
-                <div class="col-md-4 mb-3">
-                    <h5 class="fw-bold">Navegação</h5>
-                    <ul class="list-unstyled small">
-                        <li><a href="/" class="text-decoration-none text-light">Home</a></li>
-                        <li><a asp-controller="Cursos" asp-action="Index" class="text-decoration-none text-light">Cursos</a></li>
-                        <li><a asp-controller="Turmas" asp-action="Index" class="text-decoration-none text-light">Turmas</a></li>
-                        <li><a asp-controller="Matriculas" asp-action="Index" class="text-decoration-none text-light">Matrículas</a></li>
-                    </ul>
-                </div>
+                <hr class="border-secondary" />
 
-                <!-- Coluna 3 -->
-                <div class="col-md-4 mb-3">
-                    <h5 class="fw-bold">Contato</h5>
-                    <p class="small mb-1">📍 Unidade Senac</p>
-                    <p class="small mb-1">📞 (51) 99999-9999</p>
-                    <p class="small mb-0">✉️ contato@escolamusica.com</p>
+                <div class="text-center small">
+                    © @(DateTime.Now.Year) Escola de Música — Todos os direitos reservados.
                 </div>
-
             </div>
+        </nav>
 
-            <hr class="border-secondary" />
-
-            <div class="text-center small">
-                © @(DateTime.Now.Year) Escola de Música — Todos os direitos reservados.
-            </div>
-        </div>
     </footer>
 
 

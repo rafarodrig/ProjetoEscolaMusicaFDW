@@ -4,35 +4,35 @@
     ViewData["Title"] = "Detalhes da Sala";
 }
 
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5 w-100">
-        <div class="container hero-content">
-
-            <div class="form-box shadow-lg ">
-                <div class="form-header mb-4">
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center flex-column ">
+            <div class="form-box m-auto col-md-8 col-lg-6 ">
+                <div class="form-header mb-5">
                     <h1 class="text-center">@ViewData["Title"]</h1>
                 </div>
-                <dl class="row">
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nome)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Nome)</dd>
+                <dl class="row px-1">
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Capacidade)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Capacidade)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Nome)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Nome)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Localizacao)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Localizacao)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Capacidade)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Capacidade)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Tipo)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Tipo)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Localizacao)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Localizacao)</dd>
 
-                    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Observacoes)</dt>
-                    <dd class="col-sm-9">@Html.DisplayFor(model => model.Observacoes)</dd>
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Tipo)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Tipo)</dd>
+
+                    <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Observacoes)</dt>
+                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Observacoes)</dd>
 
                 </dl>
                 <div class="d-flex justify-content-between mt-5">
                     <a asp-action="Index" class="btn btn-secondary">Voltar</a>
-                    @if (User.IsInRole("Professor"))
+                    @if (User.IsInRole("Admin"))
                     {
                         <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-danger">Editar</a>
                     }

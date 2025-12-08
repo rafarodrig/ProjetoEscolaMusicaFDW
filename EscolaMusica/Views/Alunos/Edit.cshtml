@@ -4,49 +4,57 @@
     ViewData["Title"] = "Editar Aluno";
 }
 
-<div class="hero-bg bg-board d-flex align-items-center">
-    <div class="backdrop-filter p-5">
-        <div class="container hero-content">
+<div class="hero-bg bg-board d-flex ">
+    <div class="backdrop-filter py-5">
+        <div class="container h-100 d-flex align-items-center ">
 
-            <div class="row form-box ">
-                <div class="form-header">
-                    <h1>@ViewData["Title"]</h1>
+            <div class="form-box m-auto col-sm-12 col-md-8">
+                <div class="form-header mb-5">
+                    <h1 class="text-center">@ViewData["Title"]</h1>
                 </div>
-                    <form asp-action="Edit">
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                        <input type="hidden" asp-for="AlunoId" />
-                        <input type="hidden" asp-for="UsuarioId" />
+                <form asp-action="Edit">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-                        <div class=" form-group">
-                            <label asp-for="NomeCompleto" class="control-label"></label>
-                            <input asp-for="NomeCompleto" class="form-control" />
-                            <span asp-validation-for="NomeCompleto" class="text-danger"></span>
-                        </div>
-                        <div class=" form-group">
-                            <label asp-for="Email" class="control-label"></label>
-                            <input asp-for="Email" class="form-control" />
-                            <span asp-validation-for="Email" class="text-danger"></span>
-                        </div>
+                    <input type="hidden" asp-for="AlunoId" />
+                    <input type="hidden" asp-for="UsuarioId" />
 
-                        <div class=" form-group">
-                            <label asp-for="CPF" class="control-label"></label>
-                            <input asp-for="CPF" class="form-control" />
-                            <span asp-validation-for="CPF" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="Telefone" class="control-label"></label>
-                            <input asp-for="Telefone" class="form-control" />
-                            <span asp-validation-for="Telefone" class="text-danger"></span>
-                        </div>
+                    <div class=" form-group">
+                        <label asp-for="NomeCompleto" class="control-label"></label>
+                        <input asp-for="NomeCompleto" class="form-control" />
+                        <span asp-validation-for="NomeCompleto" class="text-danger"></span>
+                    </div>
+                    <div class=" form-group">
+                        <label asp-for="Email" class="control-label"></label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
 
-                        <div class="d-flex justify-content-between mt-4">
-                            <a asp-action="Index" class="btn btn-secondary">Voltar</a>
-                            <button type="submit" value="Salvar Alterações" class="btn btn-danger text-uppercase">Salvar</button>
-                        </div>
+                    <div class="row ">
+                    <div class="form-group col-lg-4">
+                        <label asp-for="CPF" class="control-label"></label>
+                        <input asp-for="CPF" class="form-control" />
+                        <span asp-validation-for="CPF" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-lg-4">
+                        <label asp-for="Telefone" class="control-label"></label>
+                        <input asp-for="Telefone" class="form-control" />
+                        <span asp-validation-for="Telefone" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-lg-4">
+                        <label asp-for="DataNascimento" class="control-label"></label>
+                        <input asp-for="DataNascimento" class="form-control" />
+                        <span asp-validation-for="DataNascimento" class="text-danger"></span>
+                    </div>
+                    </div>
 
-                    </form>
-                </div>
+                    <div class="d-flex justify-content-between mt-5">
+                        <a asp-action="Index" class="btn btn-secondary">Voltar</a>
+                        <button type="submit" value="Salvar Alterações" class="btn btn-danger text-uppercase">Salvar</button>
+                    </div>
+
+                </form>
+            </div>
         </div>
     </div>
 </div>
