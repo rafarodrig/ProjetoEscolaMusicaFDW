@@ -3,32 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\rafae\\source\\repos\\NewRepo\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\professores\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\professores\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\alunos\\alunomatriculasrealizadas.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\alunos\\alunomatriculasrealizadas.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\professores\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\professores\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\professores\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\professores\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\professores\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\professores\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\professores\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\professores\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\matriculas\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\matriculas\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|c:\\users\\rafae\\source\\repos\\newrepo\\escolamusica\\views\\matriculas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8D2B317E-A38D-4B01-AA81-7E6CC5AC063A}|EscolaMusica\\EscolaMusica.csproj|solutionrelative:escolamusica\\views\\matriculas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,7 +18,7 @@
       "DocumentGroups": [
         {
           "DockedHeight": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -50,93 +30,28 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Create.cshtml",
-              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Professores\\Create.cshtml",
-              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Create.cshtml",
-              "RelativeToolTip": "EscolaMusica\\Views\\Professores\\Create.cshtml",
-              "ViewState": "AgIAAEAAAAAAAAAAAAAqwFEAAAA8AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T20:09:57.53Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Edit.cshtml",
-              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Professores\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Edit.cshtml",
-              "RelativeToolTip": "EscolaMusica\\Views\\Professores\\Edit.cshtml",
-              "ViewState": "AgIAACkAAAAAAAAAAAAQwDIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T20:07:52.225Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Delete.cshtml",
-              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Delete.cshtml",
-              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Professores\\Delete.cshtml",
-              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Delete.cshtml",
-              "RelativeToolTip": "EscolaMusica\\Views\\Professores\\Delete.cshtml",
-              "ViewState": "AgIAABsAAAAAAAAAAAAAADUAAAAfAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T20:06:43.203Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
               "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Index.cshtml",
-              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Professores\\Index.cshtml",
-              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Index.cshtml",
-              "RelativeToolTip": "EscolaMusica\\Views\\Professores\\Index.cshtml",
-              "ViewState": "AgIAADkAAAAAAAAAAAAAAEwAAABGAAAAAAAAAA==",
+              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Matriculas\\Index.cshtml",
+              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Matriculas\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Matriculas\\Index.cshtml",
+              "RelativeToolTip": "EscolaMusica\\Views\\Matriculas\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T20:04:44.847Z",
+              "WhenOpened": "2025-12-08T20:32:06.821Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Matriculas\\Details.cshtml",
-              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Matriculas\\Details.cshtml",
-              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Matriculas\\Details.cshtml",
-              "RelativeToolTip": "EscolaMusica\\Views\\Matriculas\\Details.cshtml",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAADQAAAAAAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "AlunoMatriculasRealizadas.cshtml",
+              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Alunos\\AlunoMatriculasRealizadas.cshtml",
+              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Alunos\\AlunoMatriculasRealizadas.cshtml",
+              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Alunos\\AlunoMatriculasRealizadas.cshtml",
+              "RelativeToolTip": "EscolaMusica\\Views\\Alunos\\AlunoMatriculasRealizadas.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T20:01:44.424Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Details.cshtml",
-              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Details.cshtml",
-              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Professores\\Details.cshtml",
-              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Professores\\Details.cshtml",
-              "RelativeToolTip": "EscolaMusica\\Views\\Professores\\Details.cshtml",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAACoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T20:00:25.6Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "_Layout.cshtml",
-              "DocumentMoniker": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Shared\\_Layout.cshtml",
-              "RelativeDocumentMoniker": "EscolaMusica\\Views\\Shared\\_Layout.cshtml",
-              "ToolTip": "C:\\Users\\rafae\\source\\repos\\NewRepo\\EscolaMusica\\Views\\Shared\\_Layout.cshtml",
-              "RelativeToolTip": "EscolaMusica\\Views\\Shared\\_Layout.cshtml",
-              "ViewState": "AgIAAJcAAAAAAAAAAAAAAK8AAABqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-12-08T19:02:25.707Z",
+              "WhenOpened": "2025-12-08T20:26:02.512Z",
               "EditorCaption": ""
             }
           ]

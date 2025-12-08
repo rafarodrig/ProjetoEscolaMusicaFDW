@@ -30,7 +30,7 @@
             else
             {
                 <div class="table-responsive shadow-sm">
-                    <table class="table table-dark table-striped table-hover align-middle text-white">
+                    <table class="table table-dark table-striped table-hover align-middle text-white text-center">
                         <thead>
                             <tr>
                                 <th>Turma</th>
@@ -51,11 +51,17 @@
                                     <td>@Html.DisplayFor(modelItem => item.Conceito)</td>
                                     <td>
                                         @{
-                                            string statusClass = item.Status == StatusMatricula.Ativa ? "bg-success" :
-                                            (item.Status == StatusMatricula.Cancelada ? "bg-danger" : "bg-warning");
+                                            string statusClass = item.Status switch
+                                            {
+                                                StatusMatricula.Ativa => "bg-primary",
+                                                StatusMatricula.Aprovado => "bg-success",
+                                                StatusMatricula.Cancelada => "bg-warning",
+                                                StatusMatricula.Reprovado => "bg-danger",
+                                                _ => "bg-secondary"
+                                            };
                                         }
                                         <span class="badge @statusClass">
-                                            @Html.DisplayFor(modelItem => item.Status)
+                                            @Html.DisplayFor(model => item.Status)
                                         </span>
                                     </td>
                                     <td>
