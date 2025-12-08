@@ -97,9 +97,9 @@
                                     @{
                                         string statusClass = item.StatusTurma switch
                                         {
-                                            StatusTurma.Ativa => "bg-success",
+                                            StatusTurma.Ativa => "bg-primary",
+                                            StatusTurma.Concluida => "bg-success",
                                             StatusTurma.Cancelada => "bg-danger",
-                                            StatusTurma.Concluida => "bg-primary",
                                             StatusTurma.Inativa => "bg-warning",
                                             _ => "bg-secondary"
                                         };

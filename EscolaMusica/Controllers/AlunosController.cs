@@ -113,29 +113,26 @@ namespace EscolaMusica.Controllers
 
         [Authorize(Roles = "Admin")]
         // POST: Alunos/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(AlunoCadastroViewModel model)
         {
-            // 1. Validação do ViewModel (Client-Side e Server-Side)
+
             if (ModelState.IsValid)
             {
-                // 2. Mapear e Criar o Usuário IDENTITY (Usuario)
 
                 model.NomeCompleto = model.NomeCompleto.Trim().CapitalizarNome();
                 model.Email = model.Email.Trim();
 
                 var identityUser = new Usuario
                 {
-                    UserName = model.Email, // Usando o email como username
+                    UserName = model.Email,
                     Email = model.Email,
                     NomeCompleto = model.NomeCompleto,
                     CPF = model.CPF,
                     Telefone = model.Telefone,
                     DataNascimento = model.DataNascimento,
-                    EmailConfirmed = true // Opcional: Confirma o email imediatamente para login
+                    EmailConfirmed = true 
                 };
 
                 // Tenta criar o usuário e hashear a senha
@@ -143,31 +140,27 @@ namespace EscolaMusica.Controllers
 
                 if (userResult.Succeeded)
                 {
-                    // 3. ATRIBUIR A ROLE 'Aluno'
-                    // É fundamental para a autorização no sistema
+                    
                     await _userManager.AddToRoleAsync(identityUser, "Aluno");
 
-                    // 4. CRIAR E SALVAR A ENTIDADE ALUNO (Dados Específicos)
+                    
                     var aluno = new Aluno
                     {
-                        UsuarioId = identityUser.Id, // Chave Estrangeira: vincula o aluno ao usuário Identity
+                        UsuarioId = identityUser.Id, 
                     };
 
                     _context.Add(aluno);
-                    await _context.SaveChangesAsync(); // Salva a entidade aluno no DB
+                    await _context.SaveChangesAsync(); 
 
-                    // 5. Sucesso: Redirecionar
-                    return RedirectToAction(nameof(Index)); // Redireciona para a lista de alunos
+                    return RedirectToAction(nameof(Index)); 
                 }
 
-                // 6. Falha na Criação do Usuário (ex: Email já cadastrado)
                 foreach (var error in userResult.Errors)
                 {
                     ModelState.AddModelError(string.Empty, error.Description);
                 }
             }
 
-            // Se houve erros de ModelState ou de Identity, retorna para a View com os dados preenchidos
             return View(model);
         }
 
@@ -209,8 +202,6 @@ namespace EscolaMusica.Controllers
         }
 
         // POST: Alunos/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(AlunoEdicaoViewModel model)
@@ -329,8 +320,6 @@ namespace EscolaMusica.Controllers
             return _context.Aluno.Any(e => e.Id == id);
         }
 
-
-        //AlunoController.cs(Adicione os usings necessários: UserManager, PerfilViewModel, etc.)
 
         [HttpGet]
         [Authorize(Roles = "Aluno")]
@@ -489,7 +478,7 @@ namespace EscolaMusica.Controllers
         [HttpPost]
         [Authorize(Roles = "Aluno")]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> ConfirmarMatricula(int TurmaId) // Recebe apenas o ID da Turma
+        public async Task<IActionResult> ConfirmarMatricula(int TurmaId) 
         {
             // Obter o ID do aluno logado
             var userId = _userManager.GetUserId(User);
@@ -589,7 +578,7 @@ namespace EscolaMusica.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Aluno")]
-        public async Task<IActionResult> ConfirmarCancelamento(int matriculaId) // Recebe o Id da Turma
+        public async Task<IActionResult> ConfirmarCancelamento(int matriculaId) 
         {
             // 1. Identificar o Aluno logado
             var userId = _userManager.GetUserId(User);
@@ -637,7 +626,6 @@ namespace EscolaMusica.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Admin")]
-
         public async Task<IActionResult> AlunoMatriculasRealizadas(int id)
         {
             // 1. Opcional: Verificar se o ID do Aluno existe

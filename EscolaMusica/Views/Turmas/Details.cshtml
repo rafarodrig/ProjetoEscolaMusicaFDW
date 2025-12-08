@@ -25,11 +25,11 @@
                         @{
                             string statusClass = Model.StatusTurma switch
                             {
-                                StatusTurma.Ativa => "bg-success",
+                                StatusTurma.Ativa => "bg-primary",
+                                StatusTurma.Concluida => "bg-success",
                                 StatusTurma.Cancelada => "bg-danger",
-                                StatusTurma.Concluida => "bg-primary",
                                 StatusTurma.Inativa => "bg-warning",
-                                _ => "bg-dark"
+                                _ => "bg-secondary"
                             };
                         }
                         <span class="badge @statusClass">
@@ -71,7 +71,7 @@
                     <dd class="col-sm-6">@Html.DisplayFor(model => model.Sala!.Localizacao)</dd>
                 </dl>
                 @if (User.IsInRole("Admin") || User.IsInRole("Professor"))
-                {    
+                {
                     <a class="text-danger" asp-action="AlunosMatriculados" asp-controller="Turmas" asp-route-id="@Model.Id">Alunos (@ViewData["AlunosAtivos"])</a>
                 }
 
@@ -84,7 +84,7 @@
                 </div>
             </div>
 
-   
+
 
         </div>
     </div>

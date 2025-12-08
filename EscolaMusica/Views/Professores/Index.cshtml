@@ -63,9 +63,20 @@
                                     @Html.DisplayFor(modelItem => item.DataContratacao)
                                 </td>
                                 <td>
-                                    <span class="badge @(item.Status == StatusProfessor.Ativo ? "bg-success" : "bg-warning")">
-                                    @Html.DisplayFor(modelItem => item.Status)
+                                <td>
+                                    @{
+                                        string statusClass = item.Status switch
+                                        {
+                                            StatusProfessor.Ativo => "bg-primary",
+                                            StatusProfessor.Inativo => "bg-danger",
+                                            StatusProfessor.Afastado => "bg-warning",
+                                            _ => "bg-secondary"
+                                        };
+                                    }
+                                    <span class="badge @statusClass">
+                                        @Html.DisplayFor(model => item.Status)
                                     </span>
+
                                 </td>
                                 <td>
                                     <div class="d-flex gap-2 justify-content-center">

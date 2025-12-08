@@ -7,11 +7,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using NuGet.Protocol.Plugins;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace EscolaMusica.Controllers
 {
@@ -141,8 +136,6 @@ namespace EscolaMusica.Controllers
         }
 
         // POST: Turmas/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
@@ -217,8 +210,6 @@ namespace EscolaMusica.Controllers
         }
 
         // POST: Turmas/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
@@ -370,6 +361,8 @@ namespace EscolaMusica.Controllers
 
             return View(turma);
         }
+
+
         private async Task<int> ContarMatriculasAtivasPorTurma(int turmaId)
         {
             // O CountAsync aplica o filtro antes de contar, otimizando a consulta no banco.
@@ -380,37 +373,37 @@ namespace EscolaMusica.Controllers
     
 
         private async Task ProcessarConclusaoTurma(int turmaId)
+        {
+            // A. Buscar todas as matrículas ativas da turma, incluindo o conceito.
+            var matriculasAtivas = await _context.Matricula
+                .Where(m => m.TurmaId == turmaId && m.Status == StatusMatricula.Ativa)
+                .ToListAsync();
+
+            foreach (var matricula in matriculasAtivas)
+            {
+
+                // Se a matrícula não tiver conceito (o que não deveria ocorrer, mas é bom verificar)
+                if (matricula.Conceito == Conceito.NaoAvaliado)
                 {
-                    // A. Buscar todas as matrículas ativas da turma, incluindo o conceito.
-                    var matriculasAtivas = await _context.Matricula
-                        .Where(m => m.TurmaId == turmaId && m.Status == StatusMatricula.Ativa)
-                        .ToListAsync();
+                    matricula.Status = StatusMatricula.Reprovado;
+                }
+                else if (matricula.Conceito == Conceito.A ||
+                            matricula.Conceito == Conceito.B ||
+                            matricula.Conceito == Conceito.C)
+                {
+                    // APROVADO
+                    matricula.Status = StatusMatricula.Aprovado;
+                }
+                else
+                {
+                    matricula.Status = StatusMatricula.Reprovado;
+                }
 
-                    foreach (var matricula in matriculasAtivas)
-                    {
-
-                        // Se a matrícula não tiver conceito (o que não deveria ocorrer, mas é bom verificar)
-                        if (matricula.Conceito == Conceito.NaoAvaliado)
-                        {
-                            matricula.Status = StatusMatricula.Reprovado;
-                        }
-                        else if (matricula.Conceito == Conceito.A ||
-                                 matricula.Conceito == Conceito.B ||
-                                 matricula.Conceito == Conceito.C)
-                        {
-                            // APROVADO
-                            matricula.Status = StatusMatricula.Aprovado;
-                        }
-                        else
-                        {
-                            matricula.Status = StatusMatricula.Reprovado;
-                        }
-
-                        _context.Update(matricula);
-                    }
+                _context.Update(matricula);
+            }
 
        
-                    await _context.SaveChangesAsync();
-                }
-            }
+            await _context.SaveChangesAsync();
+        }
+    }
 }

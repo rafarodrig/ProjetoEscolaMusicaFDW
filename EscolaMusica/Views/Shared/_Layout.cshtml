@@ -165,9 +165,18 @@
                         <h5 class="fw-bold fs-3">Navegação</h5>
                         <ul class="list-unstyled small">
                             <li><a href="/" class="">Home</a></li>
-                            <li><a asp-controller="Cursos" asp-action="Index" class="">Cursos</a></li>
+
                             <li><a asp-controller="Turmas" asp-action="Index" class="">Turmas</a></li>
-                            <li><a asp-controller="Matriculas" asp-action="Index" class="">Matrículas</a></li>
+                            <li><a asp-controller="Salas" asp-action="Index" class="">Salas</a></li>
+
+                            @if(User.IsInRole("Admin"))
+                            {
+                                <li><a asp-controller="Cursos" asp-action="Index" class="">Cursos</a></li>
+                                <li><a asp-controller="Professores" asp-action="Index" class="">Professores</a></li>
+                                <li><a asp-controller="Alunos" asp-action="Index" class="">Alunos</a></li>
+                                <li><a asp-controller="Matriculas" asp-action="Index" class="">Matrículas</a></li>
+                            }
+
                         </ul>
                     </div>
 

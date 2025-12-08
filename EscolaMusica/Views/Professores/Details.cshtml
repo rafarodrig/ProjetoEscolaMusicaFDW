@@ -29,7 +29,7 @@
                     <dd class="col-sm-6">@Html.DisplayFor(model => model.Usuario.DataNascimento)</dd>
 
                 </dl>
-                <hr class="my-3"/>
+                <hr class="my-3" />
 
                 <dl class="row px-1 ">
                     <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Especialidade)</dt>
@@ -40,11 +40,20 @@
 
                     <dt class="col-sm-6">@Html.DisplayNameFor(model => model.Status)</dt>
                     <dd class="col-sm-6">
-                        <span class="badge @(Model.Status == StatusProfessor.Ativo ? "bg-success" : "bg-warning")">
+                        @{
+
+                            string statusClass = Model.Status switch
+                            {
+                                StatusProfessor.Ativo => "bg-primary",
+                                StatusProfessor.Inativo => "bg-danger",
+                                StatusProfessor.Afastado => "bg-warning",
+                                _ => "bg-secondary"
+                            };
+                        }
+                        <span class="badge @statusClass" >
                             @Html.DisplayFor(model => model.Status)
                         </span>
                     </dd>
-                    <dd class="col-sm-6">@Html.DisplayFor(model => model.Status)</dd>
                 </dl>
 
 
